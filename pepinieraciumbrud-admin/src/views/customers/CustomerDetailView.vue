@@ -85,7 +85,8 @@ onMounted(async () => {
             Clientul nu are comenzi finalizate încă.
           </div>
 
-          <table v-else class="w-full text-left text-sm">
+          <div v-else class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
             <thead class="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500 border-b border-border">
               <tr>
                 <th class="px-6 py-3">Comandă</th>
@@ -110,6 +111,7 @@ onMounted(async () => {
               </tr>
             </tbody>
           </table>
+          </div>
         </div>
       </div>
     </div>

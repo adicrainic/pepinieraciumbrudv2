@@ -64,10 +64,10 @@ watch(
 
 <template>
   <AdminLayout>
-    <div class="space-y-6">
-      <div class="flex items-center justify-between">
-        <div>
-          <h1 class="text-2xl font-serif font-bold text-gray-900">
+    <div class="space-y-5 sm:space-y-6">
+      <div class="flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h1 class="text-xl sm:text-2xl font-serif font-bold text-gray-900">
             Comenzi Clienți
           </h1>
           <p class="text-xs text-gray-500 mt-1">
@@ -77,19 +77,20 @@ watch(
 
         <button
           @click="fetchOrders"
-          class="px-3.5 py-2 border border-gray-300 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-50"
+          class="px-3 sm:px-3.5 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-1.5 flex-shrink-0 shadow-xs"
         >
-          Reîmprospătează
+          <span :class="{ 'animate-spin': loading }">🔄</span>
+          <span class="hidden sm:inline">Reîmprospătează</span>
         </button>
       </div>
 
       <!-- Status Tabs -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-1">
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto pb-1 -mx-1 px-1">
         <button
           v-for="filter in statusFilters"
           :key="filter.id"
           @click="setStatus(filter.id)"
-          class="px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors"
+          class="px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors"
           :class="currentStatus === filter.id ? 'bg-primary text-white shadow-sm' : 'bg-white border border-border text-gray-600 hover:bg-gray-50'"
         >
           {{ filter.label }}
@@ -106,57 +107,116 @@ watch(
           {{ currentStatus !== 'all' ? 'Nu există comenzi cu acest status.' : 'Nu există comenzi plasate încă.' }}
         </div>
 
-        <div v-else class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500 border-b border-border">
-              <tr>
-                <th class="px-6 py-3.5">Comandă</th>
-                <th class="px-6 py-3.5">Client & Adresă</th>
-                <th class="px-6 py-3.5">Dată</th>
-                <th class="px-6 py-3.5">Status</th>
-                <th class="px-6 py-3.5">Total</th>
-                <th class="px-6 py-3.5 text-right">Detalii</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-              <tr v-for="o in orders" :key="o.id" class="hover:bg-gray-50">
-                <td class="px-6 py-4 font-bold text-gray-900">
-                  #{{ o.id }}
-                </td>
-                <td class="px-6 py-4">
-                  <div class="font-semibold text-gray-900">
+        <template v-else>
+          <!-- Mobile Order Cards -->
+          <div class="md:hidden divide-y divide-gray-100">
+            <div
+              v-for="o in orders"
+              :key="o.id"
+              class="p-4 space-y-3 hover:bg-gray-50/70 transition-colors"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-sm text-gray-900">#{{ o.id }}</span>
+                    <span class="text-xs text-gray-400">• {{ new Date(o.date_created).toLocaleDateString('ro-RO') }}</span>
+                  </div>
+                  <div class="font-semibold text-sm text-gray-800 mt-0.5">
                     {{ o.billing?.first_name }} {{ o.billing?.last_name }}
                   </div>
-                  <div class="text-xs text-gray-400">
-                    {{ o.billing?.city || o.shipping?.city }}, {{ o.billing?.state || 'AB' }}
+                  <div class="text-xs text-gray-500">
+                    📍 {{ o.billing?.city || o.shipping?.city }}, {{ o.billing?.state || 'AB' }}
                   </div>
-                </td>
-                <td class="px-6 py-4 text-xs text-gray-500">
-                  {{ new Date(o.date_created).toLocaleDateString('ro-RO') }}
-                </td>
-                <td class="px-6 py-4">
+                </div>
+
+                <div class="text-right flex-shrink-0">
+                  <div class="font-bold text-sm text-primary-dark mb-1">
+                    {{ o.total }} {{ o.currency }}
+                  </div>
                   <span
-                    class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border"
+                    class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold border"
                     :class="getStatusBadge(o.status)"
                   >
                     {{ getStatusLabel(o.status) }}
                   </span>
-                </td>
-                <td class="px-6 py-4 font-bold text-primary-dark">
-                  {{ o.total }} {{ o.currency }}
-                </td>
-                <td class="px-6 py-4 text-right">
-                  <RouterLink
-                    :to="`/comenzi/${o.id}`"
-                    class="px-3 py-1.5 rounded-lg bg-primary-50 text-primary-dark hover:bg-primary-100 text-xs font-semibold"
-                  >
-                    Vezi Comanda →
-                  </RouterLink>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-2 border-t border-gray-100">
+                <a
+                  v-if="o.billing?.phone"
+                  :href="`tel:${o.billing.phone}`"
+                  class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-gray-100 text-gray-700 hover:bg-gray-200 text-xs font-medium"
+                >
+                  <span>📞</span>
+                  <span>{{ o.billing.phone }}</span>
+                </a>
+                <span v-else class="text-[11px] text-gray-400">Fără telefon</span>
+
+                <RouterLink
+                  :to="`/comenzi/${o.id}`"
+                  class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-primary text-white hover:bg-primary-dark text-xs font-semibold shadow-xs"
+                >
+                  <span>Gestionează Comanda</span>
+                  <span>→</span>
+                </RouterLink>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500 border-b border-border">
+                <tr>
+                  <th class="px-6 py-3.5">Comandă</th>
+                  <th class="px-6 py-3.5">Client & Adresă</th>
+                  <th class="px-6 py-3.5">Dată</th>
+                  <th class="px-6 py-3.5">Status</th>
+                  <th class="px-6 py-3.5">Total</th>
+                  <th class="px-6 py-3.5 text-right">Detalii</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr v-for="o in orders" :key="o.id" class="hover:bg-gray-50">
+                  <td class="px-6 py-4 font-bold text-gray-900">
+                    #{{ o.id }}
+                  </td>
+                  <td class="px-6 py-4">
+                    <div class="font-semibold text-gray-900">
+                      {{ o.billing?.first_name }} {{ o.billing?.last_name }}
+                    </div>
+                    <div class="text-xs text-gray-400">
+                      {{ o.billing?.city || o.shipping?.city }}, {{ o.billing?.state || 'AB' }}
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 text-xs text-gray-500">
+                    {{ new Date(o.date_created).toLocaleDateString('ro-RO') }}
+                  </td>
+                  <td class="px-6 py-4">
+                    <span
+                      class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border"
+                      :class="getStatusBadge(o.status)"
+                    >
+                      {{ getStatusLabel(o.status) }}
+                    </span>
+                  </td>
+                  <td class="px-6 py-4 font-bold text-primary-dark">
+                    {{ o.total }} {{ o.currency }}
+                  </td>
+                  <td class="px-6 py-4 text-right">
+                    <RouterLink
+                      :to="`/comenzi/${o.id}`"
+                      class="px-3 py-1.5 rounded-lg bg-primary-50 text-primary-dark hover:bg-primary-100 text-xs font-semibold"
+                    >
+                      Vezi Comanda →
+                    </RouterLink>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </template>
       </div>
     </div>
   </AdminLayout>

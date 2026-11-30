@@ -302,109 +302,180 @@ onMounted(() => {
           </p>
         </div>
 
-        <!-- Table view -->
-        <div v-else class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-border bg-gray-50/75 text-gray-500 uppercase tracking-wider font-semibold">
-                <th class="py-3 px-4 w-12 text-center">Status</th>
-                <th class="py-3 px-4">Expeditor</th>
-                <th class="py-3 px-4">Contact</th>
-                <th class="py-3 px-4">Mesaj</th>
-                <th class="py-3 px-4">Data</th>
-                <th class="py-3 px-4 text-right">Acțiuni</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-border">
-              <tr
-                v-for="msg in messages"
-                :key="msg.id"
-                class="hover:bg-gray-50/80 transition-colors cursor-pointer"
-                :class="{ 'bg-emerald-50/30 font-medium': msg.status === 'unread' }"
-                @click="openMessage(msg)"
-              >
-                <!-- Status -->
-                <td class="py-3.5 px-4 text-center" @click.stop>
-                  <span
-                    class="inline-block px-2 py-0.5 rounded-full border text-[10px]"
-                    :class="getStatusBadge(msg.status).classes"
-                  >
-                    {{ getStatusBadge(msg.status).label }}
-                  </span>
-                </td>
-
-                <!-- Sender name -->
-                <td class="py-3.5 px-4">
-                  <div class="font-semibold text-gray-900 flex items-center gap-1.5">
+        <template v-else>
+          <!-- Mobile Message Cards -->
+          <div class="md:hidden divide-y divide-border">
+            <div
+              v-for="msg in messages"
+              :key="msg.id"
+              class="p-4 space-y-2.5 transition-colors cursor-pointer hover:bg-gray-50/80"
+              :class="{ 'bg-emerald-50/30': msg.status === 'unread' }"
+              @click="openMessage(msg)"
+            >
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-bold text-sm text-gray-900 flex items-center gap-1.5">
                     <span v-if="msg.status === 'unread'" class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
-                    <span>{{ msg.name }}</span>
+                    <span class="truncate">{{ msg.name }}</span>
                   </div>
-                </td>
-
-                <!-- Contact info -->
-                <td class="py-3.5 px-4 text-gray-600 space-y-0.5" @click.stop>
-                  <div>
-                    <a :href="`mailto:${msg.email}`" class="hover:text-primary hover:underline">
-                      {{ msg.email }}
-                    </a>
+                  <div class="text-[11px] text-gray-400 mt-0.5">
+                    {{ formatDate(msg.created_at) }}
                   </div>
-                  <div v-if="msg.phone" class="text-gray-400 text-[11px]">
-                    <a :href="`tel:${msg.phone}`" class="hover:text-primary">
-                      📞 {{ msg.phone }}
-                    </a>
-                  </div>
-                </td>
+                </div>
 
-                <!-- Message Preview -->
-                <td class="py-3.5 px-4 max-w-md">
-                  <p class="truncate text-gray-700">
-                    {{ msg.message }}
-                  </p>
-                  <p v-if="msg.reply_message" class="text-[11px] text-emerald-700 truncate mt-0.5 font-medium">
-                    ↳ Răspuns: {{ msg.reply_message }}
-                  </p>
-                </td>
+                <span
+                  class="inline-block px-2 py-0.5 rounded-full border text-[10px] flex-shrink-0"
+                  :class="getStatusBadge(msg.status).classes"
+                >
+                  {{ getStatusBadge(msg.status).label }}
+                </span>
+              </div>
 
-                <!-- Date -->
-                <td class="py-3.5 px-4 whitespace-nowrap text-gray-500 text-[11px]">
-                  {{ formatDate(msg.created_at) }}
-                </td>
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-600" @click.stop>
+                <a :href="`mailto:${msg.email}`" class="hover:text-primary hover:underline truncate">
+                  ✉️ {{ msg.email }}
+                </a>
+                <a v-if="msg.phone" :href="`tel:${msg.phone}`" class="hover:text-primary font-medium">
+                  📞 {{ msg.phone }}
+                </a>
+              </div>
 
-                <!-- Actions -->
-                <td class="py-3.5 px-4 text-right whitespace-nowrap" @click.stop>
-                  <div class="flex items-center justify-end gap-1.5">
-                    <button
-                      @click="openMessage(msg)"
-                      title="Vizualizează mesaj"
-                      class="px-2.5 py-1 rounded-lg border border-border text-gray-700 hover:bg-gray-100 transition-colors"
+              <div class="text-xs text-gray-700 line-clamp-2 bg-gray-50/80 p-2.5 rounded-xl border border-gray-100">
+                {{ msg.message }}
+              </div>
+
+              <p v-if="msg.reply_message" class="text-[11px] text-emerald-700 line-clamp-1 font-medium">
+                ↳ Răspuns: {{ msg.reply_message }}
+              </p>
+
+              <div class="flex items-center gap-2 pt-1.5" @click.stop>
+                <button
+                  @click="openMessage(msg)"
+                  class="flex-1 py-2 px-3 rounded-xl border border-border text-gray-700 hover:bg-gray-100 text-xs font-semibold transition-colors"
+                >
+                  👁️ Citește
+                </button>
+                <button
+                  @click="openMessage(msg, true)"
+                  class="flex-1 py-2 px-3 rounded-xl bg-primary text-white hover:bg-primary-dark text-xs font-semibold transition-colors"
+                >
+                  💬 Răspunde
+                </button>
+                <button
+                  @click="deleteConfirmId = msg.id"
+                  class="py-2 px-3 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold transition-colors"
+                  title="Șterge mesaj"
+                >
+                  🗑️
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Desktop Table view -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-border bg-gray-50/75 text-gray-500 uppercase tracking-wider font-semibold">
+                  <th class="py-3 px-4 w-12 text-center">Status</th>
+                  <th class="py-3 px-4">Expeditor</th>
+                  <th class="py-3 px-4">Contact</th>
+                  <th class="py-3 px-4">Mesaj</th>
+                  <th class="py-3 px-4">Data</th>
+                  <th class="py-3 px-4 text-right">Acțiuni</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-border">
+                <tr
+                  v-for="msg in messages"
+                  :key="msg.id"
+                  class="hover:bg-gray-50/80 transition-colors cursor-pointer"
+                  :class="{ 'bg-emerald-50/30 font-medium': msg.status === 'unread' }"
+                  @click="openMessage(msg)"
+                >
+                  <!-- Status -->
+                  <td class="py-3.5 px-4 text-center" @click.stop>
+                    <span
+                      class="inline-block px-2 py-0.5 rounded-full border text-[10px]"
+                      :class="getStatusBadge(msg.status).classes"
                     >
-                      👁️ Citește
-                    </button>
+                      {{ getStatusBadge(msg.status).label }}
+                    </span>
+                  </td>
 
-                    <button
-                      @click="openMessage(msg, true)"
-                      title="Răspunde direct din aplicație"
-                      class="px-2.5 py-1 rounded-lg bg-primary text-white hover:bg-primary-dark transition-colors inline-flex items-center gap-1 font-semibold"
-                    >
-                      💬 Răspunde
-                    </button>
+                  <!-- Sender name -->
+                  <td class="py-3.5 px-4">
+                    <div class="font-semibold text-gray-900 flex items-center gap-1.5">
+                      <span v-if="msg.status === 'unread'" class="w-2 h-2 rounded-full bg-emerald-500 flex-shrink-0"></span>
+                      <span>{{ msg.name }}</span>
+                    </div>
+                  </td>
 
-                    <button
-                      @click="deleteConfirmId = msg.id"
-                      title="Șterge mesaj"
-                      class="px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors"
-                    >
-                      🗑️
-                    </button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+                  <!-- Contact info -->
+                  <td class="py-3.5 px-4 text-gray-600 space-y-0.5" @click.stop>
+                    <div>
+                      <a :href="`mailto:${msg.email}`" class="hover:text-primary hover:underline">
+                        {{ msg.email }}
+                      </a>
+                    </div>
+                    <div v-if="msg.phone" class="text-gray-400 text-[11px]">
+                      <a :href="`tel:${msg.phone}`" class="hover:text-primary">
+                        📞 {{ msg.phone }}
+                      </a>
+                    </div>
+                  </td>
+
+                  <!-- Message Preview -->
+                  <td class="py-3.5 px-4 max-w-md">
+                    <p class="truncate text-gray-700">
+                      {{ msg.message }}
+                    </p>
+                    <p v-if="msg.reply_message" class="text-[11px] text-emerald-700 truncate mt-0.5 font-medium">
+                      ↳ Răspuns: {{ msg.reply_message }}
+                    </p>
+                  </td>
+
+                  <!-- Date -->
+                  <td class="py-3.5 px-4 whitespace-nowrap text-gray-500 text-[11px]">
+                    {{ formatDate(msg.created_at) }}
+                  </td>
+
+                  <!-- Actions -->
+                  <td class="py-3.5 px-4 text-right whitespace-nowrap" @click.stop>
+                    <div class="flex items-center justify-end gap-1.5">
+                      <button
+                        @click="openMessage(msg)"
+                        title="Vizualizează mesaj"
+                        class="px-2.5 py-1 rounded-lg border border-border text-gray-700 hover:bg-gray-100 transition-colors"
+                      >
+                        👁️ Citește
+                      </button>
+
+                      <button
+                        @click="openMessage(msg, true)"
+                        title="Răspunde direct din aplicație"
+                        class="px-2.5 py-1 rounded-lg bg-primary text-white hover:bg-primary-dark transition-colors inline-flex items-center gap-1 font-semibold"
+                      >
+                        💬 Răspunde
+                      </button>
+
+                      <button
+                        @click="deleteConfirmId = msg.id"
+                        title="Șterge mesaj"
+                        class="px-2 py-1 rounded-lg text-rose-600 hover:bg-rose-50 transition-colors"
+                      >
+                        🗑️
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </template>
 
         <!-- Pagination -->
-        <div v-if="total > perPage" class="p-4 border-t border-border flex items-center justify-between text-xs text-gray-500">
+        <div v-if="total > perPage" class="p-3.5 sm:p-4 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
           <div>
             Afișate {{ (page - 1) * perPage + 1 }} – {{ Math.min(page * perPage, total) }} din {{ total }} mesaje
           </div>
@@ -432,12 +503,12 @@ onMounted(() => {
     <!-- Message Detail & In-App Reply Modal -->
     <div
       v-if="selectedMessage"
-      class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4"
       @click.self="selectedMessage = null"
     >
-      <div class="bg-white rounded-3xl max-w-2xl w-full border border-border shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full border border-border shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         <!-- Modal Header -->
-        <div class="p-6 border-b border-border bg-gray-50/75 flex items-start justify-between">
+        <div class="p-4 sm:p-6 border-b border-border bg-gray-50/75 flex items-start justify-between">
           <div>
             <div class="flex items-center gap-2 mb-1">
               <span
@@ -448,7 +519,7 @@ onMounted(() => {
               </span>
               <span class="text-xs text-gray-400">#{{ selectedMessage.id }}</span>
             </div>
-            <h2 class="font-serif text-lg font-bold text-gray-900">
+            <h2 class="font-serif text-base sm:text-lg font-bold text-gray-900">
               {{ selectedMessage.name }}
             </h2>
             <p class="text-xs text-gray-500">
@@ -465,7 +536,7 @@ onMounted(() => {
         </div>
 
         <!-- Modal Body -->
-        <div class="p-6 overflow-y-auto space-y-6 flex-1 text-xs">
+        <div class="p-4 sm:p-6 overflow-y-auto space-y-5 sm:space-y-6 flex-1 text-xs">
           <!-- Contact Details Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-surface-warm p-4 rounded-2xl border border-border">
             <div>

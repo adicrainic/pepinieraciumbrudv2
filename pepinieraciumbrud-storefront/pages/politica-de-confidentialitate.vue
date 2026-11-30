@@ -252,11 +252,21 @@ setPageSeo({
             </div>
             <div class="text-sm font-semibold text-text">
               <ClientOnly>
-                <span v-if="consent === 'all'" class="text-leaf-800">✅ Toate active (Coș strict necesar + Analiză internă anonimizată a traficului)</span>
-                <span v-else-if="consent === 'necessary'" class="text-text">🔒 Doar strict necesare (Analiza traficului este dezactivată)</span>
-                <span v-else class="text-text-muted">⏳ Nu ați selectat încă o opțiune</span>
+                <span v-if="consent === 'all'" class="text-leaf-800 inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-leaf-700 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Toate active (Coș strict necesar + Analiză internă anonimizată a traficului)</span>
+                </span>
+                <span v-else-if="consent === 'necessary'" class="text-text inline-flex items-center gap-1.5">
+                  <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                  </svg>
+                  <span>Doar strict necesare (Analiza traficului este dezactivată)</span>
+                </span>
+                <span v-else class="text-text-muted">Nu ați selectat încă o opțiune</span>
                 <template #fallback>
-                  <span class="text-text-muted">⏳ Se încarcă preferințele...</span>
+                  <span class="text-text-muted">Se încarcă preferințele...</span>
                 </template>
               </ClientOnly>
             </div>

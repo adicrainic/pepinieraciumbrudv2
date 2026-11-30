@@ -11,6 +11,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   let isInitialLoad = true
 
   const sendHit = (path: string, utmSource?: string) => {
+    if ((config.public as any)?.demoMode) return
     // Respect visitor cookie/analytics consent: only send traffic hits when analytics consent is granted
     if (!hasAnalyticsConsent.value) return
     if (!path || path === lastTrackedPath) return

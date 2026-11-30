@@ -96,10 +96,10 @@ const handlePrintPackingSlip = () => {
 
 <template>
   <AdminLayout>
-    <div class="max-w-5xl mx-auto space-y-6">
-      <div class="flex items-center justify-between no-print">
+    <div class="max-w-5xl mx-auto space-y-5 sm:space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
         <div>
-          <h1 class="text-2xl font-serif font-bold text-gray-900">
+          <h1 class="text-xl sm:text-2xl font-serif font-bold text-gray-900">
             Comandă #{{ id }}
           </h1>
           <p class="text-xs text-gray-500 mt-1">
@@ -107,21 +107,22 @@ const handlePrintPackingSlip = () => {
           </p>
         </div>
 
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <RouterLink
+            to="/comenzi"
+            class="px-3.5 py-2 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-gray-700 hover:bg-gray-50 flex items-center gap-1"
+          >
+            <span>←</span>
+            <span>Comenzi</span>
+          </RouterLink>
           <button
             @click="handlePrintPackingSlip"
             type="button"
-            class="px-3.5 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 shadow-sm"
+            class="flex-1 sm:flex-initial justify-center px-3.5 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors flex items-center gap-1.5 shadow-sm"
           >
             <span>🖨️</span>
             <span>Printează Fișă Livrare / Aviz</span>
           </button>
-          <RouterLink
-            to="/comenzi"
-            class="px-3.5 py-2 border border-gray-300 rounded-xl text-xs font-semibold text-gray-600 hover:bg-gray-50"
-          >
-            Înapoi la Comenzi
-          </RouterLink>
         </div>
       </div>
 
@@ -129,19 +130,19 @@ const handlePrintPackingSlip = () => {
         Se încarcă detaliile comenzii...
       </div>
 
-      <div v-else-if="order" class="grid grid-cols-1 lg:grid-cols-3 gap-6 no-print">
+      <div v-else-if="order" class="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 no-print">
         <!-- Order Items & Status -->
-        <div class="lg:col-span-2 space-y-6">
-          <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-4">
-            <div class="flex items-center justify-between pb-4 border-b border-gray-100">
+        <div class="lg:col-span-2 space-y-5 sm:space-y-6">
+          <div class="bg-white p-4 sm:p-6 rounded-2xl border border-border shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-gray-100">
               <span class="font-serif font-bold text-base text-gray-900">Produse comandate</span>
-              <div class="flex items-center gap-2">
-                <span class="text-xs text-gray-500">Status:</span>
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <span class="text-xs font-medium text-gray-500 flex-shrink-0">Status:</span>
                 <select
                   :value="order.status"
                   @change="handleStatusChange"
                   :disabled="updating"
-                  class="bg-gray-50 border border-gray-300 rounded-lg px-2.5 py-1 text-xs font-semibold focus:outline-none focus:ring-1 focus:ring-primary"
+                  class="flex-1 sm:flex-initial bg-gray-50 border border-gray-300 rounded-xl px-3 py-2 sm:py-1.5 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-primary"
                 >
                   <option value="pending">În așteptare (Nouă)</option>
                   <option value="processing">În procesare</option>
@@ -158,13 +159,13 @@ const handlePrintPackingSlip = () => {
               <div
                 v-for="item in order.line_items"
                 :key="item.id"
-                class="py-3 flex items-center justify-between text-sm"
+                class="py-3 flex items-center justify-between gap-3 text-sm"
               >
-                <div>
+                <div class="min-w-0 flex-1">
                   <span class="font-semibold text-gray-900 block">{{ item.name }}</span>
                   <span class="text-xs text-gray-400">{{ item.price }} lei x {{ item.quantity }} buc.</span>
                 </div>
-                <span class="font-bold text-primary-dark">{{ item.total }} lei</span>
+                <span class="font-bold text-primary-dark flex-shrink-0">{{ item.total }} lei</span>
               </div>
             </div>
 
@@ -175,7 +176,7 @@ const handlePrintPackingSlip = () => {
           </div>
 
           <!-- Notes -->
-          <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-4">
+          <div class="bg-white p-4 sm:p-6 rounded-2xl border border-border shadow-sm space-y-4">
             <h3 class="font-serif font-bold text-base text-gray-900">Note Comandă</h3>
 
             <div v-if="notes.length === 0" class="text-xs text-gray-400 italic">
@@ -195,40 +196,56 @@ const handlePrintPackingSlip = () => {
               </div>
             </div>
 
-            <form @submit.prevent="handleAddNote" class="pt-3 border-t border-gray-100 flex gap-2">
+            <form @submit.prevent="handleAddNote" class="pt-3 border-t border-gray-100 flex flex-col xs:flex-row sm:flex-row gap-2">
               <input
                 v-model="newNote"
                 type="text"
                 placeholder="Adaugă o notă internă..."
-                class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-primary"
+                class="flex-1 bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 sm:py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary"
               />
               <button
                 type="submit"
-                class="px-4 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark"
+                class="px-4 py-2.5 sm:py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark"
               >
-                Adaugă
+                Adaugă Notă
               </button>
             </form>
           </div>
         </div>
 
         <!-- Customer & Delivery sidebar -->
-        <div class="space-y-6">
-          <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-4">
+        <div class="space-y-5 sm:space-y-6">
+          <div class="bg-white p-4 sm:p-6 rounded-2xl border border-border shadow-sm space-y-4">
             <h3 class="font-serif font-bold text-base text-gray-900 pb-3 border-b border-gray-100">
               Adresă de Livrare
             </h3>
 
-            <div class="text-xs space-y-2 text-gray-700 leading-relaxed">
+            <div class="text-xs space-y-2.5 text-gray-700 leading-relaxed">
               <div class="font-bold text-sm text-gray-900">
                 {{ order.shipping?.first_name || order.billing?.first_name }}
                 {{ order.shipping?.last_name || order.billing?.last_name }}
               </div>
               <div>
-                📞 {{ order.billing?.phone || 'Nespecificat' }}
+                <a
+                  v-if="order.billing?.phone"
+                  :href="`tel:${order.billing.phone}`"
+                  class="inline-flex items-center gap-1.5 text-primary font-semibold hover:underline"
+                >
+                  <span>📞</span>
+                  <span>{{ order.billing.phone }}</span>
+                </a>
+                <span v-else>📞 Nespecificat</span>
               </div>
-              <div>
-                ✉️ {{ order.billing?.email || 'Nespecificat' }}
+              <div class="break-all">
+                <a
+                  v-if="order.billing?.email"
+                  :href="`mailto:${order.billing.email}`"
+                  class="inline-flex items-center gap-1.5 text-primary hover:underline"
+                >
+                  <span>✉️</span>
+                  <span>{{ order.billing.email }}</span>
+                </a>
+                <span v-else>✉️ Nespecificat</span>
               </div>
               <div class="pt-2 border-t border-gray-100">
                 {{ order.shipping?.address_1 || order.billing?.address_1 }}<br />
@@ -240,7 +257,7 @@ const handlePrintPackingSlip = () => {
             </div>
           </div>
 
-          <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-2 text-xs">
+          <div class="bg-white p-4 sm:p-6 rounded-2xl border border-border shadow-sm space-y-2 text-xs">
             <h4 class="font-bold text-gray-900 mb-1">Metodă de Plată:</h4>
             <div class="text-gray-600">{{ order.payment_method_title || 'Plată Ramburs la Curier' }}</div>
           </div>

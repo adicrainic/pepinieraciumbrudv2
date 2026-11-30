@@ -7,7 +7,8 @@ import { useUiStore } from '@/stores/ui'
 import type { SiteSettings, EmailConfigStatus, EmailTestResult } from '@/types/settings'
 
 const uiStore = useUiStore()
-const storefrontUrl = import.meta.env.VITE_STOREFRONT_URL || 'http://pepinieraciumbrud.local/'
+const isDemoMode = import.meta.env.VITE_DEMO_MODE === 'true'
+const storefrontUrl = import.meta.env.VITE_STOREFRONT_URL || (isDemoMode ? '/' : 'http://pepinieraciumbrud.local/')
 
 const loading = ref(true)
 const saving = ref(false)
@@ -168,20 +169,20 @@ const removeLogo = () => {
 
 <template>
   <AdminLayout>
-    <div class="max-w-6xl mx-auto space-y-8">
+    <div class="max-w-6xl mx-auto space-y-6 sm:space-y-8">
       <!-- Page Header -->
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-border pb-4 sm:pb-5">
         <div>
           <div class="flex items-center gap-2">
-            <span class="text-2xl">⚙️</span>
-            <h1 class="text-2xl font-bold text-gray-900 font-serif">Setări Aplicație Publică</h1>
+            <span class="text-xl sm:text-2xl">⚙️</span>
+            <h1 class="text-xl sm:text-2xl font-bold text-gray-900 font-serif">Setări Aplicație Publică</h1>
           </div>
-          <p class="text-sm text-gray-500 mt-1">
+          <p class="text-xs sm:text-sm text-gray-500 mt-1">
             Personalizați informațiile afișate pe magazinul online public (siglă, date de contact, program și texte).
           </p>
         </div>
 
-        <div class="flex items-center gap-3">
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
           <a
             :href="storefrontUrl"
             target="_blank"
@@ -207,7 +208,7 @@ const removeLogo = () => {
             @click="handleSave"
             type="button"
             :disabled="saving || loading || !isDirty"
-            class="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-primary hover:bg-primary-dark transition-colors shadow-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+            class="flex-1 sm:flex-initial justify-center px-5 py-2 rounded-xl text-xs font-semibold text-white bg-primary hover:bg-primary-dark transition-colors shadow-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <span v-if="saving" class="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
             <span>{{ saving ? 'Se salvează...' : 'Salvează Modificările' }}</span>
@@ -222,11 +223,11 @@ const removeLogo = () => {
       </div>
 
       <!-- Settings Content -->
-      <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8">
         <!-- Main Form Column -->
-        <div class="lg:col-span-2 space-y-8">
+        <div class="lg:col-span-2 space-y-6 sm:space-y-8">
           <!-- Section 1: Identitate Brand & Antet -->
-          <div class="bg-white rounded-2xl border border-border p-6 shadow-sm space-y-6">
+          <div class="bg-white rounded-2xl border border-border p-4 sm:p-6 shadow-sm space-y-5 sm:space-y-6">
             <div class="border-b border-border pb-3">
               <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
                 <span>🌿</span> Identitate Brand & Antet
@@ -242,7 +243,7 @@ const removeLogo = () => {
                 Siglă Magazin (Logo)
               </label>
 
-              <div class="flex items-start gap-4">
+              <div class="flex flex-col sm:flex-row items-start gap-4">
                 <!-- Logo Preview Box -->
                 <div class="w-24 h-24 rounded-2xl border-2 border-dashed border-gray-300 bg-gray-50 flex items-center justify-center p-2 overflow-hidden flex-shrink-0 relative group">
                   <img
@@ -262,7 +263,7 @@ const removeLogo = () => {
                 </div>
 
                 <!-- Logo Actions -->
-                <div class="flex-1 space-y-2">
+                <div class="flex-1 w-full space-y-2">
                   <input
                     ref="fileInput"
                     type="file"
@@ -352,7 +353,7 @@ const removeLogo = () => {
           </div>
 
           <!-- Section 2: Date Fiscale, Juridice & Autorizații -->
-          <div class="bg-white rounded-2xl border border-border p-6 shadow-sm space-y-6">
+          <div class="bg-white rounded-2xl border border-border p-4 sm:p-6 shadow-sm space-y-5 sm:space-y-6">
             <div class="border-b border-border pb-3">
               <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
                 <span>🏛️</span> Date Fiscale, Juridice &amp; Autorizații
@@ -419,7 +420,7 @@ const removeLogo = () => {
           </div>
 
           <!-- Section 3: Date de Contact -->
-          <div class="bg-white rounded-2xl border border-border p-6 shadow-sm space-y-6">
+          <div class="bg-white rounded-2xl border border-border p-4 sm:p-6 shadow-sm space-y-5 sm:space-y-6">
             <div class="border-b border-border pb-3">
               <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
                 <span>📞</span> Date de Contact
@@ -481,7 +482,7 @@ const removeLogo = () => {
           </div>
 
           <!-- Section 3: Program de Lucru -->
-          <div class="bg-white rounded-2xl border border-border p-6 shadow-sm space-y-6">
+          <div class="bg-white rounded-2xl border border-border p-4 sm:p-6 shadow-sm space-y-5 sm:space-y-6">
             <div class="border-b border-border pb-3">
               <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
                 <span>🕒</span> Program de Lucru & Asistență
@@ -543,7 +544,7 @@ const removeLogo = () => {
           </div>
 
           <!-- Section 4: Livrare & Cost Transport -->
-          <div class="bg-white rounded-2xl border border-border p-6 shadow-sm space-y-6">
+          <div class="bg-white rounded-2xl border border-border p-4 sm:p-6 shadow-sm space-y-5 sm:space-y-6">
             <div class="border-b border-border pb-3">
               <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
                 <span>🚚</span> Livrare & Cost Transport
@@ -578,7 +579,7 @@ const removeLogo = () => {
           </div>
 
           <!-- Section 5: Subsol & Drepturi de Autor -->
-          <div class="bg-white rounded-2xl border border-border p-6 shadow-sm space-y-6">
+          <div class="bg-white rounded-2xl border border-border p-4 sm:p-6 shadow-sm space-y-5 sm:space-y-6">
             <div class="border-b border-border pb-3">
               <h2 class="text-base font-bold text-gray-900 flex items-center gap-2">
                 <span>📄</span> Subsol & Drepturi de Autor
@@ -773,15 +774,24 @@ const removeLogo = () => {
             </div>
 
             <!-- Save floating trigger if dirty -->
-            <div v-if="isDirty" class="p-4 bg-amber-50 rounded-2xl border border-amber-200 text-amber-800 text-xs flex items-center justify-between">
-              <span>⚠️ Aveți modificări nesalvate.</span>
-              <button
-                @click="handleSave"
-                :disabled="saving"
-                class="px-3 py-1.5 bg-primary text-white font-medium rounded-lg hover:bg-primary-dark transition-colors"
-              >
-                Salvează acum
-              </button>
+            <div v-if="isDirty" class="sticky bottom-16 lg:bottom-4 z-20 p-3.5 sm:p-4 bg-amber-50/95 backdrop-blur-sm rounded-2xl border border-amber-300 shadow-lg text-amber-900 text-xs flex items-center justify-between gap-2">
+              <span class="font-medium">⚠️ Aveți modificări nesalvate.</span>
+              <div class="flex items-center gap-2">
+                <button
+                  @click="handleReset"
+                  :disabled="saving"
+                  class="px-3 py-1.5 bg-white border border-amber-300 text-gray-700 font-medium rounded-xl hover:bg-gray-50 transition-colors"
+                >
+                  Anulează
+                </button>
+                <button
+                  @click="handleSave"
+                  :disabled="saving"
+                  class="px-3.5 py-1.5 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition-colors shadow-xs"
+                >
+                  💾 Salvează acum
+                </button>
+              </div>
             </div>
           </div>
         </div>

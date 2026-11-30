@@ -215,15 +215,22 @@ const handlePlaceOrder = async () => {
     </div>
 
     <!-- Empty Cart Guard -->
-    <div v-else-if="!cartStore.items || cartStore.items.length === 0" class="bg-white rounded-3xl border border-border p-10 sm:p-12 text-center max-w-xl mx-auto my-8 shadow-sm">
-      <div class="text-4xl mb-4">🛒</div>
-      <h2 class="font-serif text-2xl font-bold text-text mb-2">Coșul dumneavoastră este gol</h2>
-      <p class="text-sm text-text-muted mb-6">
-        Pentru a plasa o comandă, vă rugăm să adăugați mai întâi puieții sau trandafirii doriți în coș.
+    <div v-else-if="!cartStore.items || cartStore.items.length === 0" class="bg-white rounded-3xl border border-border p-8 sm:p-12 text-center max-w-2xl mx-auto my-8 shadow-sm">
+      <div class="w-20 h-20 mx-auto mb-5 rounded-2xl overflow-hidden bg-surface-warm border border-border shadow-sm">
+        <img src="/images/teahibrizi.webp" alt="Trandafiri Pepiniera Ciumbrud" class="w-full h-full object-cover" />
+      </div>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-primary-dark mb-2">Coșul dumneavoastră este gol</h2>
+      <p class="text-sm sm:text-base text-text-muted max-w-md mx-auto mb-8 leading-relaxed">
+        Pentru a plasa o comandă, vă rugăm să adăugați mai întâi trandafirii sau pomii fructiferi doriți în coș.
       </p>
-      <AppButton to="/produse" variant="primary" size="lg">
-        Explorează Catalogul de Plante
-      </AppButton>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <AppButton to="/produse?category=trandafiri" variant="primary" size="lg">
+          Colecția de Trandafiri
+        </AppButton>
+        <AppButton to="/produse" variant="warm" size="lg">
+          Explorează Tot Catalogul
+        </AppButton>
+      </div>
     </div>
 
     <form v-else @submit.prevent="handlePlaceOrder" class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -424,7 +431,9 @@ const handlePlaceOrder = async () => {
           <div class="bg-surface-warm/70 border border-border rounded-xl p-3 text-xs text-text-muted space-y-2 leading-relaxed">
             <div class="flex items-center justify-between gap-2 text-text font-medium">
               <div class="flex items-center gap-1.5">
-                <span>🛡️</span>
+                <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
                 <span>Garanție de prindere &amp; soi autentic</span>
               </div>
               <NuxtLink to="/garantie" class="text-primary underline hover:text-primary-dark font-semibold shrink-0">
@@ -432,7 +441,9 @@ const handlePlaceOrder = async () => {
               </NuxtLink>
             </div>
             <div class="flex items-center gap-1.5 text-text font-medium pt-1 border-t border-border/60">
-              <span>📞</span>
+              <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
               <span>Confirmare telefonică înainte de expediere</span>
             </div>
             <p>

@@ -31,15 +31,49 @@ onMounted(() => {
       <button @click="cartStore.error = null" class="font-bold text-rose-600 hover:text-rose-800 ml-2 min-w-[44px] min-h-[44px] flex items-center justify-center text-lg" aria-label="Închide eroarea">&times;</button>
     </div>
 
-    <div v-if="!cartStore.items || cartStore.items.length === 0" class="bg-white rounded-3xl border border-border p-12 text-center max-w-xl mx-auto my-12">
-      <div class="text-4xl mb-4">🛒</div>
-      <h2 class="font-serif text-2xl font-bold text-text mb-2">Coșul tău este gol</h2>
-      <p class="text-sm text-text-muted mb-6">
-        Alege pomi fructiferi sau trandafiri din oferta noastră bogată pentru a începe comanda.
+    <div v-if="!cartStore.items || cartStore.items.length === 0" class="bg-white rounded-3xl border border-border p-8 sm:p-12 text-center max-w-2xl mx-auto my-8 sm:my-12 shadow-sm">
+      <div class="w-20 h-20 mx-auto mb-5 rounded-2xl overflow-hidden bg-surface-warm border border-border shadow-sm">
+        <img src="/images/teahibrizi.webp" alt="Coș de cumpărături Pepiniera Ciumbrud" class="w-full h-full object-cover" />
+      </div>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-primary-dark mb-2">
+        Coșul tău de cumpărături este gol
+      </h2>
+      <p class="text-sm sm:text-base text-text-muted max-w-md mx-auto mb-8 leading-relaxed">
+        Grădina ta așteaptă soiuri noi! Alege trandafiri nobili parfumați, pomi fructiferi altoiți sau arbuști aclimatizați la Ciumbrud.
       </p>
-      <AppButton to="/produse" variant="primary" size="lg">
-        Explorează Magazinul
-      </AppButton>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+        <AppButton to="/produse?category=trandafiri" variant="primary" size="lg">
+          Descoperă Trandafirii
+        </AppButton>
+        <AppButton to="/produse" variant="warm" size="lg">
+          Explorează Tot Catalogul
+        </AppButton>
+      </div>
+      <div class="pt-6 border-t border-border/70">
+        <span class="block text-xs font-semibold uppercase tracking-wider text-text-muted mb-3">
+          Sau alege direct o categorie
+        </span>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <NuxtLink
+            to="/produse?category=pomi-fructiferi"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-warm hover:bg-primary hover:text-white text-text border border-border transition-colors"
+          >
+            Pomi Fructiferi
+          </NuxtLink>
+          <NuxtLink
+            to="/produse?category=arbusti-fructiferi"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-warm hover:bg-primary hover:text-white text-text border border-border transition-colors"
+          >
+            Arbuști Fructiferi
+          </NuxtLink>
+          <NuxtLink
+            to="/produse?category=arbusti-ornamentali"
+            class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-warm hover:bg-primary hover:text-white text-text border border-border transition-colors"
+          >
+            Arbuști Ornamentali
+          </NuxtLink>
+        </div>
+      </div>
     </div>
 
     <div v-else class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
@@ -84,7 +118,9 @@ onMounted(() => {
         <div class="bg-surface-warm/60 border border-border rounded-xl p-3.5 text-xs text-text-muted space-y-2">
           <div class="flex items-center justify-between gap-2 text-text font-medium">
             <div class="flex items-center gap-2">
-              <span>🛡️</span>
+              <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
               <span>Garanție de prindere &amp; soi autentic</span>
             </div>
             <NuxtLink to="/garantie" class="text-primary underline hover:text-primary-dark font-semibold shrink-0 min-h-[44px] inline-flex items-center">
@@ -92,7 +128,9 @@ onMounted(() => {
             </NuxtLink>
           </div>
           <div class="flex items-center gap-2 text-text font-medium">
-            <span>📦</span>
+            <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+            </svg>
             <span>Rădăcini protejate în hidrogel și rumeguș umed</span>
           </div>
         </div>

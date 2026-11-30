@@ -461,16 +461,15 @@ describe('Storefront Order Placement & Cart Lifecycle', () => {
     )
   })
 
-  it('orders homepage sections into Discover → Explore → Trust → Choose → Buy journey', () => {
+  it('orders homepage sections into Discover → Explore → Choose → Trust → Buy journey', () => {
     const homeSource = readFileSync(resolve(process.cwd(), 'pages/index.vue'), 'utf8')
 
     const orderedSectionAnchors = [
       'id="colectii-trandafiri"',
       'id="trandafiri-populari"',
-      'id="incredere-garantie"',
       'id="alte-categorii"',
-      'id="cum-livram"',
-      'id="newsletter-calendar"'
+      'id="incredere-garantie"',
+      'id="cum-livram"'
     ]
 
     const indices = orderedSectionAnchors.map((anchor) => {
@@ -569,5 +568,30 @@ describe('Storefront Order Placement & Cart Lifecycle', () => {
       homeSource.includes('`${totalCount || 98} soiuri`'),
       'Stats dynamically reflect catalog count with 98 soiuri fallback'
     )
+  })
+
+  it('provides a branded 404 page and friendly empty states with links to roses and the catalog', () => {
+    const errorPageSource = readFileSync(resolve(process.cwd(), 'error.vue'), 'utf8')
+    const catchAllSource = readFileSync(resolve(process.cwd(), 'pages/[...slug].vue'), 'utf8')
+    const productGridSource = readFileSync(resolve(process.cwd(), 'components/product/ProductGrid.vue'), 'utf8')
+    const productDetailSource = readFileSync(resolve(process.cwd(), 'pages/produse/[slug].vue'), 'utf8')
+    const cartPageSource = readFileSync(resolve(process.cwd(), 'pages/cos.vue'), 'utf8')
+    const cartDrawerSource = readFileSync(resolve(process.cwd(), 'components/cart/CartDrawer.vue'), 'utf8')
+
+    // 1. Custom branded 404 page + catch-all unknown URL handler
+    assert.ok(catchAllSource.includes('statusCode: 404'), 'Catch-all route triggers 404 status')
+    assert.ok(errorPageSource.includes('/produse?category=trandafiri'), '404 page links directly to roses collection')
+    assert.ok(errorPageSource.includes('/produse'), '404 page links to full product catalog')
+    assert.ok(errorPageSource.includes('LogoMark'), '404 page displays branded nursery emblem')
+    assert.ok(errorPageSource.includes('/images/teahibrizi.webp'), '404 page uses real rose photo instead of SVG icon')
+    assert.ok(errorPageSource.includes('matched?.image?.src'), '404 page uses real WooCommerce category images like the homepage')
+    assert.ok(!errorPageSource.includes('/plants/'), '404 page does not use generic SVG plant icons')
+
+    // 2. Friendly empty states guide visitors back to roses and catalog
+    assert.ok(productGridSource.includes('/produse?category=trandafiri'), 'Catalog empty state links to roses collection')
+    assert.ok(productGridSource.includes("$emit('reset')"), 'Catalog empty state provides filter reset button')
+    assert.ok(productDetailSource.includes('/produse?category=trandafiri'), 'Product not-found state links to roses collection')
+    assert.ok(cartPageSource.includes('/produse?category=trandafiri'), 'Empty cart page links to roses collection')
+    assert.ok(cartDrawerSource.includes('/produse?category=trandafiri'), 'Empty cart drawer links to roses collection')
   })
 })

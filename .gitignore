@@ -10,6 +10,9 @@ vendor/
 dist
 dist/
 dist-ssr/
+demo-dist/
+pepinieraciumbrud-demo.zip
+pepinieraciumbrud-storefront/public/demo-uploads/
 .nuxt/
 .output/
 .nitro/

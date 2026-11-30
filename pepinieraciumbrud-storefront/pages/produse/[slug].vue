@@ -118,10 +118,47 @@ const handleAddToCart = async () => {
     </div>
 
     <!-- Not Found -->
-    <div v-else-if="!product" class="text-center py-24 bg-white rounded-2xl border border-border">
-      <h2 class="font-serif text-2xl font-bold text-text mb-2">Produsul nu a fost găsit</h2>
-      <p class="text-sm text-text-muted mb-6">Ne pare rău, dar produsul căutat nu există sau a fost retras.</p>
-      <AppButton to="/produse" variant="primary">Înapoi la Catalog</AppButton>
+    <div v-else-if="!product" class="text-center py-16 sm:py-20 px-4 sm:px-8 bg-white rounded-3xl border border-border shadow-sm max-w-3xl mx-auto">
+      <div class="w-20 h-20 mx-auto mb-5 rounded-2xl overflow-hidden bg-surface-warm border border-border shadow-sm">
+        <img src="/images/teahibrizi.webp" alt="Trandafiri Pepiniera Ciumbrud" class="w-full h-full object-cover" />
+      </div>
+      <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary/10 text-primary-dark mb-3">
+        Soi indisponibil în această adresă
+      </span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold text-primary-dark mb-2">
+        Acest soi nu a fost găsit
+      </h2>
+      <p class="text-sm sm:text-base text-text-muted max-w-lg mx-auto mb-8 leading-relaxed">
+        Ne pare rău, dar produsul căutat nu mai există la această adresă sau a fost retras din oferta sezonului curent. Descoperiți soiurile disponibile în pepinieră:
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-8">
+        <AppButton to="/produse?category=trandafiri" variant="primary" size="lg">
+          Colecția de Trandafiri
+        </AppButton>
+        <AppButton to="/produse" variant="warm" size="lg">
+          Explorează Tot Catalogul
+        </AppButton>
+      </div>
+      <div class="pt-6 border-t border-border/70 flex flex-wrap items-center justify-center gap-2">
+        <NuxtLink
+          to="/produse?category=pomi-fructiferi"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-warm hover:bg-primary hover:text-white text-text border border-border transition-colors"
+        >
+          Pomi Fructiferi
+        </NuxtLink>
+        <NuxtLink
+          to="/produse?category=arbusti-fructiferi"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-warm hover:bg-primary hover:text-white text-text border border-border transition-colors"
+        >
+          Arbuști Fructiferi
+        </NuxtLink>
+        <NuxtLink
+          to="/produse?category=arbusti-ornamentali"
+          class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-surface-warm hover:bg-primary hover:text-white text-text border border-border transition-colors"
+        >
+          Arbuști Ornamentali
+        </NuxtLink>
+      </div>
     </div>
 
     <!-- Product Layout -->
@@ -283,7 +320,9 @@ const handleAddToCart = async () => {
           <!-- Plant Information & Guarantee -->
           <div class="bg-surface-warm/60 border border-border rounded-2xl p-5 space-y-3 text-xs text-text-muted mt-6">
             <div class="flex items-start space-x-2.5 text-text">
-              <span class="text-base leading-none">🛡️</span>
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
               <div>
                 <strong class="font-semibold block">Garanție autenticitate soi &amp; prindere</strong>
                 <span class="text-text-muted">
@@ -293,14 +332,18 @@ const handleAddToCart = async () => {
               </div>
             </div>
             <div class="flex items-start space-x-2.5 text-text">
-              <span class="text-base leading-none">📦</span>
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+              </svg>
               <div>
                 <strong class="font-semibold block">Ambalare specială cu rădăcini hidratate</strong>
                 <span class="text-text-muted">Rădăcini protejate în hidrogel și rumeguș umed pentru transport sigur.</span>
               </div>
             </div>
             <div class="flex items-start space-x-2.5 text-text">
-              <span class="text-base leading-none">🚚</span>
+              <svg class="w-4 h-4 text-primary shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12" />
+              </svg>
               <div>
                 <strong class="font-semibold block">Livrare prin curier rapid în 24-48h de la expediere</strong>
                 <span class="text-text-muted">
@@ -314,7 +357,9 @@ const handleAddToCart = async () => {
           <!-- Botanical Attributes Table -->
           <div v-if="product.attributes && product.attributes.length > 0" class="pt-8 border-t border-border">
             <h3 class="font-serif text-xl font-bold text-primary-dark mb-4 flex items-center gap-2">
-              <span>🌿</span>
+              <svg class="w-5 h-5 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21v-8.25M15.75 21v-8.25M8.25 21v-8.25M3 9l9-6 9 6m-1.5 12V10.332A48.36 48.36 0 0012 9.75c-2.551 0-5.056.2-7.5.582V21M3 21h18M12 6.75h.008v.008H12V6.75z" />
+              </svg>
               <span>Fișă Tehnică & Caracteristici Pomicole</span>
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">

@@ -1,7 +1,10 @@
+import { DEMO_PRODUCTS } from '~/data/demoCatalog'
+
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
   const siteUrl = config.public.siteUrl || 'http://pepinieraciumbrud.local'
   const apiBase = config.public.apiBase || 'http://localhost/pepinieraciumbrudV2/pepinieraciumbrudshop/wp-json/wc/store/v1'
+  const isDemo = Boolean((config.public as any)?.demoMode)
 
   // Static public routes
   const staticRoutes = [
@@ -17,17 +20,25 @@ export default defineEventHandler(async (event) => {
 
   // Dynamic product routes
   let productRoutes: { loc: string; changefreq: string; priority: number }[] = []
-  try {
-    const products: any = await $fetch(`${apiBase}/products?per_page=100`)
-    if (Array.isArray(products)) {
-      productRoutes = products.map((p: any) => ({
-        loc: `/produse/${p.slug}`,
-        changefreq: 'weekly',
-        priority: 0.8
-      }))
+  if (isDemo) {
+    productRoutes = DEMO_PRODUCTS.map((p) => ({
+      loc: `/produse/${p.slug}`,
+      changefreq: 'weekly',
+      priority: 0.8
+    }))
+  } else {
+    try {
+      const products: any = await $fetch(`${apiBase}/products?per_page=100`)
+      if (Array.isArray(products)) {
+        productRoutes = products.map((p: any) => ({
+          loc: `/produse/${p.slug}`,
+          changefreq: 'weekly',
+          priority: 0.8
+        }))
+      }
+    } catch (e) {
+      console.warn('[Sitemap] Failed to fetch products for sitemap:', e)
     }
-  } catch (e) {
-    console.warn('[Sitemap] Failed to fetch products for sitemap:', e)
   }
 
   const allRoutes = [...staticRoutes, ...productRoutes]

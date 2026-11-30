@@ -161,6 +161,12 @@ const updateRowStatus = (item: InventoryItem, status: any) => {
   checkIfRowRevertedToOriginal(item)
 }
 
+const stepRowQuantity = (item: InventoryItem, delta: number) => {
+  const current = Number(getRowQuantity(item)) || 0
+  const next = Math.max(0, current + delta)
+  updateRowQuantity(item, String(next))
+}
+
 // Compute real-time status alert for visual feedback
 const getItemStatusAlert = (item: InventoryItem) => {
   const state = editedRows.value[item.id]
@@ -424,7 +430,7 @@ const revertAllDirty = () => {
       >
         <div
           v-if="dirtyCount > 0"
-          class="bg-amber-500 text-white p-3.5 rounded-2xl shadow-lg border border-amber-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          class="sticky top-16 z-20 bg-amber-500 text-white p-3.5 rounded-2xl shadow-lg border border-amber-600 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div class="flex items-center gap-2.5">
             <span class="text-lg">⚠️</span>
@@ -438,18 +444,18 @@ const revertAllDirty = () => {
             </div>
           </div>
 
-          <div class="flex items-center gap-2 self-end sm:self-center">
+          <div class="flex items-center gap-2 w-full sm:w-auto">
             <button
               @click="revertAllDirty"
               :disabled="savingAll"
-              class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-semibold transition-colors"
+              class="flex-1 sm:flex-initial px-3 py-2 sm:py-1.5 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs font-semibold transition-colors"
             >
               Anulează toate
             </button>
             <button
               @click="saveAllDirty"
               :disabled="savingAll"
-              class="px-4 py-1.5 bg-white text-gray-900 hover:bg-gray-100 rounded-xl text-xs font-bold shadow-md transition-colors flex items-center gap-1.5"
+              class="flex-1 sm:flex-initial justify-center px-4 py-2 sm:py-1.5 bg-white text-gray-900 hover:bg-gray-100 rounded-xl text-xs font-bold shadow-md transition-colors flex items-center gap-1.5"
             >
               <span v-if="savingAll">⏳ Se salvează...</span>
               <span v-else>💾 Salvează tot ({{ dirtyCount }})</span>
@@ -459,13 +465,13 @@ const revertAllDirty = () => {
       </transition>
 
       <!-- Search & Status Filter Bar -->
-      <div class="bg-white p-4 rounded-2xl border border-border shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <div class="bg-white p-3.5 sm:p-4 rounded-2xl border border-border shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="relative flex-1 max-w-md">
           <input
             v-model="searchQuery"
             type="text"
             placeholder="Caută după nume produs..."
-            class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white"
+            class="w-full bg-gray-50 border border-gray-200 rounded-xl pl-9 pr-8 py-2.5 sm:py-2 text-xs focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white"
           />
           <span class="absolute left-3 top-2.5 text-xs text-gray-400 select-none">🔍</span>
           <button
@@ -478,17 +484,17 @@ const revertAllDirty = () => {
         </div>
 
         <!-- Filter pills -->
-        <div class="flex items-center gap-1.5 flex-wrap">
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
           <button
             @click="statusFilter = 'all'"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors whitespace-nowrap"
             :class="statusFilter === 'all' ? 'bg-primary text-white shadow-sm' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'"
           >
             Toate ({{ inventory.length }})
           </button>
           <button
             @click="statusFilter = 'low_stock'"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 whitespace-nowrap"
             :class="statusFilter === 'low_stock' ? 'bg-amber-500 text-white shadow-sm' : 'bg-amber-50 text-amber-700 hover:bg-amber-100'"
           >
             <span>⚠️ Stoc Critic</span>
@@ -498,7 +504,7 @@ const revertAllDirty = () => {
           </button>
           <button
             @click="statusFilter = 'outofstock'"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 whitespace-nowrap"
             :class="statusFilter === 'outofstock' ? 'bg-rose-600 text-white shadow-sm' : 'bg-rose-50 text-rose-700 hover:bg-rose-100'"
           >
             <span>⛔ Epuizate</span>
@@ -508,7 +514,7 @@ const revertAllDirty = () => {
           </button>
           <button
             @click="statusFilter = 'instock'"
-            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 whitespace-nowrap"
             :class="statusFilter === 'instock' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'"
           >
             <span>✓ Optim</span>
@@ -519,7 +525,7 @@ const revertAllDirty = () => {
         </div>
       </div>
 
-      <!-- Main Table Card -->
+      <!-- Main Table / Mobile Cards Card -->
       <div class="bg-white rounded-2xl border border-border overflow-hidden shadow-sm">
         <div v-if="loading" class="py-20 text-center text-xs text-gray-400">
           <div class="inline-block animate-spin text-2xl mb-2">⏳</div>
@@ -532,76 +538,128 @@ const revertAllDirty = () => {
           <div class="text-gray-400 mt-1">Încearcă să modifici filtrul sau termenul de căutare.</div>
         </div>
 
-        <div v-else class="overflow-x-auto">
-          <table class="w-full text-left text-sm">
-            <thead class="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500 border-b border-border">
-              <tr>
-                <th class="px-5 py-3.5">Produs</th>
-                <th class="px-4 py-3.5">Stare Stoc</th>
-                <th class="px-4 py-3.5">
-                  <div class="flex items-center gap-1">
-                    <span>Cantitate În Stoc</span>
-                    <span class="text-[10px] text-gray-400 lowercase font-normal">(buc.)</span>
+        <template v-else>
+          <!-- Mobile Inventory Cards -->
+          <div class="md:hidden divide-y divide-gray-100">
+            <div
+              v-for="item in filteredItems"
+              :key="item.id"
+              class="p-4 space-y-3.5 transition-colors"
+              :class="{ 'bg-amber-50/40': isRowDirty(item.id) }"
+            >
+              <!-- Card Top: Product Identity & Alert Badge -->
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="flex items-start gap-3 min-w-0">
+                  <div class="w-12 h-12 rounded-xl bg-gray-100 border border-gray-200 overflow-hidden flex items-center justify-center flex-shrink-0">
+                    <img
+                      v-if="item.image"
+                      :src="item.image"
+                      :alt="item.name"
+                      class="w-full h-full object-cover"
+                    />
+                    <span v-else class="text-sm text-gray-400">🌱</span>
                   </div>
-                </th>
-                <th class="px-4 py-3.5">
-                  <div class="flex items-center gap-1">
-                    <span>Prag Avertizare</span>
-                    <span
-                      class="text-[10px] text-gray-400 lowercase font-normal cursor-help"
-                      title="Numărul de bucăți la care se declanșează alerta de stoc redus. Lăsați gol pentru valoarea implicită din magazin."
-                    >
-                      (alertă stoc) ⓘ
-                    </span>
-                  </div>
-                </th>
-                <th class="px-4 py-3.5">Alertă Activă</th>
-                <th class="px-5 py-3.5 text-right">Acțiuni</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-              <tr
-                v-for="item in filteredItems"
-                :key="item.id"
-                class="hover:bg-gray-50/80 transition-colors"
-                :class="{
-                  'bg-amber-50/30': isRowDirty(item.id),
-                }"
-              >
-                <!-- Produs -->
-                <td class="px-5 py-3.5">
-                  <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-lg bg-gray-100 border border-gray-200 overflow-hidden flex items-center justify-center flex-shrink-0">
-                      <img
-                        v-if="item.image"
-                        :src="item.image"
-                        :alt="item.name"
-                        class="w-full h-full object-cover"
-                      />
-                      <span v-else class="text-xs text-gray-400">🌱</span>
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-gray-900 leading-snug">
+                      {{ item.name }}
                     </div>
-                    <div class="min-w-0">
-                      <div class="font-semibold text-gray-900 truncate max-w-xs" :title="item.name">
-                        {{ item.name }}
-                      </div>
-                      <div class="flex items-center gap-2 mt-0.5 text-xs">
-                        <span v-if="item.categories && item.categories.length" class="text-emerald-700 font-medium text-[11px]">
-                          {{ item.categories.map((c: any) => c.name).join(', ') }}
-                        </span>
-                        <span v-if="item.price" class="text-gray-400 text-[11px]">
-                          {{ item.price }} lei
-                        </span>
-                      </div>
+                    <div class="flex flex-wrap items-center gap-2 mt-0.5 text-xs">
+                      <span v-if="item.categories && item.categories.length" class="text-emerald-700 font-medium text-[11px]">
+                        {{ item.categories.map((c: any) => c.name).join(', ') }}
+                      </span>
+                      <span v-if="item.price" class="text-gray-500 font-semibold text-[11px]">
+                        {{ item.price }} lei
+                      </span>
+                    </div>
+                    <div class="mt-1.5">
+                      <span
+                        class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold border"
+                        :class="getItemStatusAlert(item).badgeClass"
+                      >
+                        {{ getItemStatusAlert(item).label }}
+                      </span>
                     </div>
                   </div>
-                </td>
+                </div>
 
-                <!-- Stare Dropdown -->
-                <td class="px-4 py-3.5 whitespace-nowrap">
+                <RouterLink
+                  :to="`/produse/${item.id}?from=inventar`"
+                  class="p-2 text-gray-500 hover:text-primary bg-gray-100 hover:bg-gray-200 rounded-xl transition-colors flex-shrink-0"
+                  title="Editează produsul complet"
+                >
+                  <span class="text-xs">✏️</span>
+                </RouterLink>
+              </div>
+
+              <!-- Card Controls: Quantity Stepper, Threshold & Status -->
+              <div class="grid grid-cols-2 gap-2.5 bg-gray-50/80 p-3 rounded-xl border border-gray-200/70">
+                <!-- Cantitate în stoc -->
+                <div class="col-span-2 sm:col-span-1">
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                    Cantitate în stoc (buc.)
+                  </label>
+                  <div class="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      @click="stepRowQuantity(item, -1)"
+                      class="w-9 h-9 rounded-xl bg-white border border-gray-300 text-gray-700 font-bold text-sm flex items-center justify-center active:bg-gray-100"
+                    >
+                      −
+                    </button>
+                    <input
+                      type="number"
+                      min="0"
+                      :value="getRowQuantity(item)"
+                      @input="e => updateRowQuantity(item, (e.target as HTMLInputElement).value)"
+                      @keydown.enter="saveRow(item)"
+                      placeholder="0"
+                      class="flex-1 min-w-0 h-9 px-3 text-center text-sm font-bold rounded-xl border focus:ring-2 focus:ring-primary focus:outline-none"
+                      :class="[
+                        isRowDirty(item.id) && editedRows[item.id]?.stock_quantity !== undefined
+                          ? 'border-amber-400 bg-amber-50 text-gray-900'
+                          : 'border-gray-300 bg-white text-gray-900',
+                      ]"
+                    />
+                    <button
+                      type="button"
+                      @click="stepRowQuantity(item, 1)"
+                      class="w-9 h-9 rounded-xl bg-white border border-gray-300 text-gray-700 font-bold text-sm flex items-center justify-center active:bg-gray-100"
+                    >
+                      ＋
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Prag Avertizare -->
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                    Prag alertă (buc.)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    :value="getRowThreshold(item)"
+                    @input="e => updateRowThreshold(item, (e.target as HTMLInputElement).value)"
+                    @keydown.enter="saveRow(item)"
+                    :placeholder="`Implicit: ${item.effective_threshold ?? 2}`"
+                    class="w-full h-9 px-3 text-xs font-bold rounded-xl border focus:ring-2 focus:ring-primary focus:outline-none"
+                    :class="[
+                      isRowDirty(item.id) && editedRows[item.id]?.low_stock_amount !== undefined
+                        ? 'border-amber-400 bg-amber-50 text-gray-900'
+                        : 'border-gray-300 bg-white text-gray-900',
+                    ]"
+                  />
+                </div>
+
+                <!-- Stare Stoc -->
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-500 mb-1">
+                    Stare Stoc
+                  </label>
                   <select
                     :value="getRowStatus(item)"
                     @change="e => updateRowStatus(item, (e.target as HTMLSelectElement).value)"
-                    class="text-xs font-semibold rounded-xl border px-3 py-1.5 focus:ring-2 focus:ring-primary focus:outline-none transition-colors"
+                    class="w-full h-9 text-xs font-semibold rounded-xl border px-2.5 focus:ring-2 focus:ring-primary focus:outline-none"
                     :class="{
                       'bg-emerald-50 text-emerald-800 border-emerald-300': getRowStatus(item) === 'instock',
                       'bg-rose-50 text-rose-800 border-rose-300': getRowStatus(item) === 'outofstock',
@@ -612,102 +670,209 @@ const revertAllDirty = () => {
                     <option value="outofstock">● Stoc epuizat</option>
                     <option value="onbackorder">● Precomandă</option>
                   </select>
-                </td>
+                </div>
+              </div>
 
-                <!-- Cantitate În Stoc Field -->
-                <td class="px-4 py-3.5 whitespace-nowrap">
-                  <div class="flex items-center gap-1.5">
-                    <input
-                      type="number"
-                      min="0"
-                      :value="getRowQuantity(item)"
-                      @input="e => updateRowQuantity(item, (e.target as HTMLInputElement).value)"
-                      @keydown.enter="saveRow(item)"
-                      placeholder="0"
-                      class="w-24 px-3 py-1.5 text-xs font-bold rounded-xl border focus:ring-2 focus:ring-primary focus:outline-none transition-all"
-                      :class="[
-                        isRowDirty(item.id) && editedRows[item.id]?.stock_quantity !== undefined
-                          ? 'border-amber-400 bg-amber-50/70 text-gray-900 ring-1 ring-amber-300'
-                          : 'border-gray-300 bg-white text-gray-900',
-                      ]"
-                    />
-                    <span class="text-xs text-gray-500 font-medium select-none">buc.</span>
-                  </div>
-                </td>
+              <!-- Dirty Row Save / Revert Actions -->
+              <div v-if="isRowDirty(item.id)" class="flex items-center gap-2 pt-1">
+                <button
+                  @click="saveRow(item)"
+                  :disabled="savingRows[item.id]"
+                  class="flex-1 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center justify-center gap-1.5"
+                >
+                  <span v-if="savingRows[item.id]" class="animate-spin text-xs">⏳</span>
+                  <span v-else>💾</span>
+                  <span>Salvează Stocul</span>
+                </button>
+                <button
+                  @click="revertRow(item)"
+                  :disabled="savingRows[item.id]"
+                  class="py-2 px-3 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-xs font-semibold transition-colors"
+                >
+                  Anulează
+                </button>
+              </div>
+            </div>
+          </div>
 
-                <!-- Prag Avertizare Field -->
-                <td class="px-4 py-3.5 whitespace-nowrap">
-                  <div class="flex items-center gap-1.5">
-                    <input
-                      type="number"
-                      min="0"
-                      :value="getRowThreshold(item)"
-                      @input="e => updateRowThreshold(item, (e.target as HTMLInputElement).value)"
-                      @keydown.enter="saveRow(item)"
-                      :placeholder="`Imp: ${item.effective_threshold ?? 2}`"
-                      title="Prag alertă stoc redus (lăsați gol pentru valoarea implicită)"
-                      class="w-24 px-3 py-1.5 text-xs font-bold rounded-xl border focus:ring-2 focus:ring-primary focus:outline-none transition-all"
-                      :class="[
-                        isRowDirty(item.id) && editedRows[item.id]?.low_stock_amount !== undefined
-                          ? 'border-amber-400 bg-amber-50/70 text-gray-900 ring-1 ring-amber-300'
-                          : 'border-gray-300 bg-white text-gray-900',
-                      ]"
-                    />
-                    <span class="text-xs text-gray-400 font-medium select-none">buc.</span>
-                  </div>
-                </td>
+          <!-- Desktop Table -->
+          <div class="hidden md:block overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500 border-b border-border">
+                <tr>
+                  <th class="px-5 py-3.5">Produs</th>
+                  <th class="px-4 py-3.5">Stare Stoc</th>
+                  <th class="px-4 py-3.5">
+                    <div class="flex items-center gap-1">
+                      <span>Cantitate În Stoc</span>
+                      <span class="text-[10px] text-gray-400 lowercase font-normal">(buc.)</span>
+                    </div>
+                  </th>
+                  <th class="px-4 py-3.5">
+                    <div class="flex items-center gap-1">
+                      <span>Prag Avertizare</span>
+                      <span
+                        class="text-[10px] text-gray-400 lowercase font-normal cursor-help"
+                        title="Numărul de bucăți la care se declanșează alerta de stoc redus. Lăsați gol pentru valoarea implicită din magazin."
+                      >
+                        (alertă stoc) ⓘ
+                      </span>
+                    </div>
+                  </th>
+                  <th class="px-4 py-3.5">Alertă Activă</th>
+                  <th class="px-5 py-3.5 text-right">Acțiuni</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr
+                  v-for="item in filteredItems"
+                  :key="item.id"
+                  class="hover:bg-gray-50/80 transition-colors"
+                  :class="{
+                    'bg-amber-50/30': isRowDirty(item.id),
+                  }"
+                >
+                  <!-- Produs -->
+                  <td class="px-5 py-3.5">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-9 rounded-lg bg-gray-100 border border-gray-200 overflow-hidden flex items-center justify-center flex-shrink-0">
+                        <img
+                          v-if="item.image"
+                          :src="item.image"
+                          :alt="item.name"
+                          class="w-full h-full object-cover"
+                        />
+                        <span v-else class="text-xs text-gray-400">🌱</span>
+                      </div>
+                      <div class="min-w-0">
+                        <div class="font-semibold text-gray-900 truncate max-w-xs" :title="item.name">
+                          {{ item.name }}
+                        </div>
+                        <div class="flex items-center gap-2 mt-0.5 text-xs">
+                          <span v-if="item.categories && item.categories.length" class="text-emerald-700 font-medium text-[11px]">
+                            {{ item.categories.map((c: any) => c.name).join(', ') }}
+                          </span>
+                          <span v-if="item.price" class="text-gray-400 text-[11px]">
+                            {{ item.price }} lei
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
 
-                <!-- Alertă Activă (Live Badge) -->
-                <td class="px-4 py-3.5 whitespace-nowrap">
-                  <span
-                    class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border"
-                    :class="getItemStatusAlert(item).badgeClass"
-                  >
-                    {{ getItemStatusAlert(item).label }}
-                  </span>
-                </td>
-
-                <!-- Acțiuni -->
-                <td class="px-5 py-3.5 text-right whitespace-nowrap">
-                  <div class="flex items-center justify-end gap-1.5">
-                    <!-- Save button (visible and highlighted when modified) -->
-                    <button
-                      v-if="isRowDirty(item.id)"
-                      @click="saveRow(item)"
-                      :disabled="savingRows[item.id]"
-                      class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1"
-                      title="Salvează modificările pentru acest produs"
+                  <!-- Stare Dropdown -->
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <select
+                      :value="getRowStatus(item)"
+                      @change="e => updateRowStatus(item, (e.target as HTMLSelectElement).value)"
+                      class="text-xs font-semibold rounded-xl border px-3 py-1.5 focus:ring-2 focus:ring-primary focus:outline-none transition-colors"
+                      :class="{
+                        'bg-emerald-50 text-emerald-800 border-emerald-300': getRowStatus(item) === 'instock',
+                        'bg-rose-50 text-rose-800 border-rose-300': getRowStatus(item) === 'outofstock',
+                        'bg-amber-50 text-amber-800 border-amber-300': getRowStatus(item) === 'onbackorder',
+                      }"
                     >
-                      <span v-if="savingRows[item.id]" class="animate-spin text-xs">⏳</span>
-                      <span v-else>💾</span>
-                      <span>Salvează</span>
-                    </button>
+                      <option value="instock">● În stoc</option>
+                      <option value="outofstock">● Stoc epuizat</option>
+                      <option value="onbackorder">● Precomandă</option>
+                    </select>
+                  </td>
 
-                    <!-- Revert button -->
-                    <button
-                      v-if="isRowDirty(item.id)"
-                      @click="revertRow(item)"
-                      :disabled="savingRows[item.id]"
-                      class="p-1.5 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-xs transition-colors"
-                      title="Anulează modificările nesalvate"
-                    >
-                      ✕
-                    </button>
+                  <!-- Cantitate În Stoc Field -->
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <div class="flex items-center gap-1.5">
+                      <input
+                        type="number"
+                        min="0"
+                        :value="getRowQuantity(item)"
+                        @input="e => updateRowQuantity(item, (e.target as HTMLInputElement).value)"
+                        @keydown.enter="saveRow(item)"
+                        placeholder="0"
+                        class="w-24 px-3 py-1.5 text-xs font-bold rounded-xl border focus:ring-2 focus:ring-primary focus:outline-none transition-all"
+                        :class="[
+                          isRowDirty(item.id) && editedRows[item.id]?.stock_quantity !== undefined
+                            ? 'border-amber-400 bg-amber-50/70 text-gray-900 ring-1 ring-amber-300'
+                            : 'border-gray-300 bg-white text-gray-900',
+                        ]"
+                      />
+                      <span class="text-xs text-gray-500 font-medium select-none">buc.</span>
+                    </div>
+                  </td>
 
-                    <!-- Link to full product edit -->
-                    <RouterLink
-                      :to="`/produse/${item.id}?from=inventar`"
-                      class="p-1.5 text-gray-400 hover:text-primary hover:bg-gray-100 rounded-xl transition-colors"
-                      title="Editează detaliile complete ale produsului"
+                  <!-- Prag Avertizare Field -->
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <div class="flex items-center gap-1.5">
+                      <input
+                        type="number"
+                        min="0"
+                        :value="getRowThreshold(item)"
+                        @input="e => updateRowThreshold(item, (e.target as HTMLInputElement).value)"
+                        @keydown.enter="saveRow(item)"
+                        :placeholder="`Imp: ${item.effective_threshold ?? 2}`"
+                        title="Prag alertă stoc redus (lăsați gol pentru valoarea implicită)"
+                        class="w-24 px-3 py-1.5 text-xs font-bold rounded-xl border focus:ring-2 focus:ring-primary focus:outline-none transition-all"
+                        :class="[
+                          isRowDirty(item.id) && editedRows[item.id]?.low_stock_amount !== undefined
+                            ? 'border-amber-400 bg-amber-50/70 text-gray-900 ring-1 ring-amber-300'
+                            : 'border-gray-300 bg-white text-gray-900',
+                        ]"
+                      />
+                      <span class="text-xs text-gray-400 font-medium select-none">buc.</span>
+                    </div>
+                  </td>
+
+                  <!-- Alertă Activă (Live Badge) -->
+                  <td class="px-4 py-3.5 whitespace-nowrap">
+                    <span
+                      class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold border"
+                      :class="getItemStatusAlert(item).badgeClass"
                     >
-                      <span class="text-xs">✏️</span>
-                    </RouterLink>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+                      {{ getItemStatusAlert(item).label }}
+                    </span>
+                  </td>
+
+                  <!-- Acțiuni -->
+                  <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                    <div class="flex items-center justify-end gap-1.5">
+                      <!-- Save button (visible and highlighted when modified) -->
+                      <button
+                        v-if="isRowDirty(item.id)"
+                        @click="saveRow(item)"
+                        :disabled="savingRows[item.id]"
+                        class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1"
+                        title="Salvează modificările pentru acest produs"
+                      >
+                        <span v-if="savingRows[item.id]" class="animate-spin text-xs">⏳</span>
+                        <span v-else>💾</span>
+                        <span>Salvează</span>
+                      </button>
+
+                      <!-- Revert button -->
+                      <button
+                        v-if="isRowDirty(item.id)"
+                        @click="revertRow(item)"
+                        :disabled="savingRows[item.id]"
+                        class="p-1.5 bg-gray-100 hover:bg-gray-200 text-gray-600 rounded-xl text-xs transition-colors"
+                        title="Anulează modificările nesalvate"
+                      >
+                        ✕
+                      </button>
+
+                      <!-- Link to full product edit -->
+                      <RouterLink
+                        :to="`/produse/${item.id}?from=inventar`"
+                        class="p-1.5 text-gray-400 hover:text-primary hover:bg-gray-100 rounded-xl transition-colors"
+                        title="Editează detaliile complete ale produsului"
+                      >
+                        <span class="text-xs">✏️</span>
+                      </RouterLink>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </template>
 
         <!-- Footer Info -->
         <div class="bg-gray-50/80 px-5 py-3 border-t border-border flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-2">

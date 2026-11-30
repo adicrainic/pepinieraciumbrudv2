@@ -11,8 +11,8 @@ const { fetchProductsPaged, fetchCategories, sortInStockFirst } = useProducts()
 const { setPageSeo } = useSeo()
 
 setPageSeo({
-  title: 'Catalog Produse – Pomi Fructiferi și Trandafiri',
-  description: 'Descoperiți catalogul complet Pepiniera Ciumbrud: pomi fructiferi altoiți, trandafiri nobili, arbuști fructiferi și arbuști ornamentali.'
+  title: 'Trandafiri & plante de grădină – Catalog Pepiniera Ciumbrud',
+  description: 'Descoperiți catalogul complet Pepiniera Ciumbrud: trandafiri nobili altoiți manual, pomi fructiferi certificați, arbuști fructiferi și plante ornamentale de grădină.'
 })
 
 const { data: categoriesData } = await useAsyncData('catalog-categories', () =>
@@ -23,10 +23,10 @@ const categories = computed<Category[]>(() =>
   (categoriesData.value || []).filter((c: Category) => c.slug !== 'uncategorized')
 )
 
-// Preferred display order for the 4 principal categories
+// Preferred display order for the 4 principal categories (Roses first)
 const PRINCIPAL_ORDER = [
-  'pomi-fructiferi',
   'trandafiri',
+  'pomi-fructiferi',
   'arbusti-fructiferi',
   'arbusti-ornamentali'
 ]
@@ -193,7 +193,7 @@ const toggleFragrance = (fragrance: string) => {
 }
 
 const sortLabelMap: Record<string, string> = {
-  date: 'Cele mai noi',
+  date: 'Recomandate (Trandafiri & noutăți)',
   price_asc: 'Preț: crescător',
   price_desc: 'Preț: descrescător',
   title: 'Denumire (A-Z)'
@@ -504,14 +504,14 @@ const resetDrawerFiltersOnly = () => {
 
       <div class="flex items-baseline justify-between gap-4">
         <h1 class="font-serif text-xl sm:text-3xl font-bold text-primary-dark leading-tight">
-          {{ activeSubcategoryObj?.name || activePrincipalObj?.name || 'Catalog Plante & Pomi Fructiferi' }}
+          {{ activeSubcategoryObj?.name || activePrincipalObj?.name || 'Trandafiri & plante de grădină' }}
         </h1>
       </div>
       <p class="hidden sm:block text-sm text-text-muted mt-1 max-w-2xl">
         {{
           activeSubcategoryObj?.description ||
           activePrincipalObj?.description ||
-          'Soiuri aclimatizate la Ciumbrud, pregătite pentru plantare în grădina sau livada dumneavoastră.'
+          'Trandafiri nobili altoiți manual, pomi fructiferi certificați și arbuști aclimatizați la Ciumbrud, pregătiți pentru plantare.'
         }}
       </p>
     </div>
@@ -721,7 +721,10 @@ const resetDrawerFiltersOnly = () => {
               : 'bg-white text-text border-border hover:border-primary/50'
           "
         >
-          <span>🌸 {{ f.label }}</span>
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+          </svg>
+          <span>{{ f.label }}</span>
         </button>
       </div>
 
@@ -769,7 +772,7 @@ const resetDrawerFiltersOnly = () => {
                 aria-label="Ordine sortare"
                 class="w-full min-h-[44px] bg-surface-warm border border-border rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-text"
               >
-                <option value="date">Cele mai noi</option>
+                <option value="date">Recomandate (Trandafiri &amp; noutăți)</option>
                 <option value="price_asc">Preț: crescător</option>
                 <option value="price_desc">Preț: descrescător</option>
                 <option value="title">Denumire (A-Z)</option>
@@ -890,14 +893,17 @@ const resetDrawerFiltersOnly = () => {
                   :key="f.value"
                   type="button"
                   @click="toggleFragrance(f.value)"
-                  class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all flex items-center justify-center"
+                  class="min-h-[44px] px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border transition-all flex items-center justify-center gap-1.5"
                   :class="
                     selectedFragrance === f.value
                       ? 'bg-primary text-white border-primary font-semibold shadow-sm'
                       : 'bg-surface-warm text-text border-border hover:border-primary/50'
                   "
                 >
-                  🌸 {{ f.label }}
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z" />
+                  </svg>
+                  <span>{{ f.label }}</span>
                 </button>
               </div>
             </div>
@@ -1017,6 +1023,9 @@ const resetDrawerFiltersOnly = () => {
       v-else
       :products="products"
       :loading="isFiltering"
+      :has-filters="hasAnyFilter"
+      :search-query="searchQuery"
+      @reset="resetFilters"
     />
 
     <!-- 7. Show More Pagination -->

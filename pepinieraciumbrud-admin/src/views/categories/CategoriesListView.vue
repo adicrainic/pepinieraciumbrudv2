@@ -191,9 +191,9 @@ const handleDelete = async (id: number) => {
         </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 items-start">
         <!-- Add Category Form -->
-        <div class="bg-white p-6 rounded-2xl border border-border shadow-sm space-y-4">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-border shadow-sm space-y-4">
           <div class="flex items-center gap-2">
             <span class="text-lg">🌿</span>
             <h3 class="font-serif font-bold text-base text-gray-900">
@@ -211,7 +211,7 @@ const handleDelete = async (id: number) => {
                 type="text"
                 required
                 placeholder="Ex: Pomi Fructiferi sau Meri"
-                class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white"
+                class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 sm:py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white"
               />
             </div>
 
@@ -221,7 +221,7 @@ const handleDelete = async (id: number) => {
               </label>
               <select
                 v-model="newCategory.parent"
-                class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white"
+                class="w-full bg-gray-50 border border-gray-300 rounded-xl px-3.5 py-2.5 sm:py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white"
               >
                 <option :value="0">— Niciuna (Categorie Principală) —</option>
                 <option
@@ -271,7 +271,7 @@ const handleDelete = async (id: number) => {
           </form>
         </div>
 
-        <!-- Categories List Table -->
+        <!-- Categories List Table & Mobile Cards -->
         <div class="lg:col-span-2 bg-white rounded-2xl border border-border overflow-hidden shadow-sm">
           <div v-if="loading" class="py-16 text-center text-xs text-gray-400">
             Se încarcă categoriile...
@@ -281,87 +281,163 @@ const handleDelete = async (id: number) => {
             Nu s-au găsit categorii.
           </div>
 
-          <div v-else class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-              <thead class="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500 border-b border-border">
-                <tr>
-                  <th class="px-6 py-3.5">Nume Categorie</th>
-                  <th class="px-6 py-3.5">Părinte</th>
-                  <th class="px-6 py-3.5 text-center">Produse</th>
-                  <th class="px-6 py-3.5 text-right">Acțiuni</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-gray-100">
-                <tr
-                  v-for="cat in formattedCategories"
-                  :key="cat.id"
-                  class="hover:bg-gray-50 transition-colors"
-                  :class="{ 'bg-gray-50/40': cat.level === 1 }"
-                >
-                  <td class="px-6 py-4">
-                    <div class="flex items-center gap-3" :style="{ paddingLeft: cat.level === 1 ? '1.5rem' : '0' }">
-                      <span v-if="cat.level === 1" class="text-gray-400 select-none font-bold">↳</span>
-                      <div class="w-10 h-10 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0 border border-gray-200 flex items-center justify-center">
-                        <img
-                          v-if="cat.image?.src"
-                          :src="cat.image.src"
-                          :alt="cat.name"
-                          class="w-full h-full object-cover"
-                        />
-                        <span v-else class="text-base select-none">{{ cat.level === 1 ? '🌿' : '📁' }}</span>
-                      </div>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-2">
-                          <span
-                            class="text-gray-900"
-                            :class="cat.level === 0 ? 'font-bold' : 'font-medium text-gray-700'"
-                          >
-                            {{ cat.name }}
-                          </span>
-                          <span
-                            v-if="cat.level === 1"
-                            class="text-[10px] uppercase font-semibold tracking-wider px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 border border-amber-200/50"
-                          >
-                            Subcategorie
-                          </span>
-                        </div>
-                        <p v-if="cat.description" class="text-xs text-gray-400 truncate max-w-xs mt-0.5">
-                          {{ stripHtml(cat.description) }}
-                        </p>
-                      </div>
+          <template v-else>
+            <!-- Mobile Categories Card List -->
+            <div class="md:hidden divide-y divide-gray-100">
+              <div
+                v-for="cat in formattedCategories"
+                :key="cat.id"
+                class="p-4 space-y-3 transition-colors"
+                :class="{ 'bg-gray-50/50 pl-6': cat.level === 1 }"
+              >
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-start gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0 border border-gray-200 flex items-center justify-center">
+                      <img
+                        v-if="cat.image?.src"
+                        :src="cat.image.src"
+                        :alt="cat.name"
+                        class="w-full h-full object-cover"
+                      />
+                      <span v-else class="text-base select-none">{{ cat.level === 1 ? '🌿' : '📁' }}</span>
                     </div>
-                  </td>
-                  <td class="px-6 py-4 text-xs text-gray-600">
-                    <span v-if="cat.parentName" class="inline-flex items-center gap-1 font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">
-                      📁 {{ cat.parentName }}
-                    </span>
-                    <span v-else class="text-gray-400 italic">
-                      — Principală
-                    </span>
-                  </td>
-                  <td class="px-6 py-4 text-center">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-xs font-semibold text-gray-700">
-                      {{ cat.count }}
-                    </span>
-                  </td>
-                  <td class="px-6 py-4 text-right space-x-2 whitespace-nowrap">
-                    <button
-                      @click="openEditModal(cat)"
-                      class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 text-xs font-medium transition-colors"
-                    >
-                      Editează
-                    </button>
-                    <button
-                      @click="handleDelete(cat.id)"
-                      class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-medium transition-colors"
-                    >
-                      Șterge
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+
+                    <div class="min-w-0">
+                      <div class="flex flex-wrap items-center gap-1.5">
+                        <span v-if="cat.level === 1" class="text-gray-400 font-bold">↳</span>
+                        <span
+                          class="text-sm text-gray-900"
+                          :class="cat.level === 0 ? 'font-bold' : 'font-semibold text-gray-800'"
+                        >
+                          {{ cat.name }}
+                        </span>
+                      </div>
+
+                      <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                        <span
+                          v-if="cat.parentName"
+                          class="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md"
+                        >
+                          📁 {{ cat.parentName }}
+                        </span>
+                        <span
+                          v-else
+                          class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-gray-100 text-gray-600"
+                        >
+                          Principală
+                        </span>
+                        <span class="text-[11px] text-gray-500">
+                          • <strong>{{ cat.count }}</strong> produse
+                        </span>
+                      </div>
+
+                      <p v-if="cat.description" class="text-xs text-gray-400 line-clamp-2 mt-1">
+                        {{ stripHtml(cat.description) }}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2 border-t border-gray-100">
+                  <button
+                    @click="openEditModal(cat)"
+                    class="flex-1 py-2 px-3 rounded-xl bg-gray-100 text-gray-800 hover:bg-gray-200 text-xs font-semibold transition-colors"
+                  >
+                    ✏️ Editează
+                  </button>
+                  <button
+                    @click="handleDelete(cat.id)"
+                    class="py-2 px-3.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-semibold transition-colors"
+                  >
+                    🗑️ Șterge
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-gray-50 text-[11px] uppercase tracking-wider text-gray-500 border-b border-border">
+                  <tr>
+                    <th class="px-6 py-3.5">Nume Categorie</th>
+                    <th class="px-6 py-3.5">Părinte</th>
+                    <th class="px-6 py-3.5 text-center">Produse</th>
+                    <th class="px-6 py-3.5 text-right">Acțiuni</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                  <tr
+                    v-for="cat in formattedCategories"
+                    :key="cat.id"
+                    class="hover:bg-gray-50 transition-colors"
+                    :class="{ 'bg-gray-50/40': cat.level === 1 }"
+                  >
+                    <td class="px-6 py-4">
+                      <div class="flex items-center gap-3" :style="{ paddingLeft: cat.level === 1 ? '1.5rem' : '0' }">
+                        <span v-if="cat.level === 1" class="text-gray-400 select-none font-bold">↳</span>
+                        <div class="w-10 h-10 rounded-xl overflow-hidden bg-gray-100 flex-shrink-0 border border-gray-200 flex items-center justify-center">
+                          <img
+                            v-if="cat.image?.src"
+                            :src="cat.image.src"
+                            :alt="cat.name"
+                            class="w-full h-full object-cover"
+                          />
+                          <span v-else class="text-base select-none">{{ cat.level === 1 ? '🌿' : '📁' }}</span>
+                        </div>
+                        <div class="min-w-0">
+                          <div class="flex items-center gap-2">
+                            <span
+                              class="text-gray-900"
+                              :class="cat.level === 0 ? 'font-bold' : 'font-medium text-gray-700'"
+                            >
+                              {{ cat.name }}
+                            </span>
+                            <span
+                              v-if="cat.level === 1"
+                              class="text-[10px] uppercase font-semibold tracking-wider px-1.5 py-0.2 rounded bg-amber-50 text-amber-700 border border-amber-200/50"
+                            >
+                              Subcategorie
+                            </span>
+                          </div>
+                          <p v-if="cat.description" class="text-xs text-gray-400 truncate max-w-xs mt-0.5">
+                            {{ stripHtml(cat.description) }}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="px-6 py-4 text-xs text-gray-600">
+                      <span v-if="cat.parentName" class="inline-flex items-center gap-1 font-medium text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md">
+                        📁 {{ cat.parentName }}
+                      </span>
+                      <span v-else class="text-gray-400 italic">
+                        — Principală
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 text-center">
+                      <span class="inline-block px-2.5 py-0.5 rounded-full bg-gray-100 text-xs font-semibold text-gray-700">
+                        {{ cat.count }}
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 text-right space-x-2 whitespace-nowrap">
+                      <button
+                        @click="openEditModal(cat)"
+                        class="px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 hover:bg-gray-200 text-xs font-medium transition-colors"
+                      >
+                        Editează
+                      </button>
+                      <button
+                        @click="handleDelete(cat.id)"
+                        class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-medium transition-colors"
+                      >
+                        Șterge
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </template>
         </div>
       </div>
     </div>
@@ -369,11 +445,11 @@ const handleDelete = async (id: number) => {
     <!-- Edit Category Modal Dialog -->
     <div
       v-if="isEditModalOpen"
-      class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4"
+      class="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
       @click.self="closeEditModal"
       @keydown.esc="closeEditModal"
     >
-      <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-border space-y-5 animate-in fade-in zoom-in duration-150">
+      <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-7 shadow-2xl border border-border space-y-5 max-h-[92vh] overflow-y-auto animate-in fade-in zoom-in duration-150">
         <div class="flex items-center justify-between pb-3 border-b border-gray-100">
           <div>
             <h3 class="font-serif font-bold text-lg text-gray-900">

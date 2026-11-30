@@ -27,6 +27,21 @@ export const useSiteSettings = () => {
   const settings = useState<SiteSettings>('site_settings', () => ({ ...defaultSiteSettings }))
 
   const fetchSettings = async () => {
+    if ((config.public as any)?.demoMode) {
+      if (typeof localStorage !== 'undefined') {
+        try {
+          const saved = localStorage.getItem('pcs_demo_settings')
+          if (saved) {
+            const parsed = JSON.parse(saved)
+            settings.value = { ...defaultSiteSettings, ...parsed, logo_url: parsed.logo_url || defaultSiteSettings.logo_url }
+          }
+        } catch {
+          // ignore
+        }
+      }
+      return settings.value
+    }
+
     try {
       const data = await $fetch<Partial<SiteSettings>>(`${wpBase}/pcs/v1/settings`)
       if (data && typeof data === 'object') {

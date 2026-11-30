@@ -20,8 +20,24 @@ export const useAuthStore = defineStore('auth', {
 
   actions: {
     initFromStorage() {
-      const token = localStorage.getItem('pcs_admin_token')
-      const userStr = localStorage.getItem('pcs_admin_user')
+      let token = localStorage.getItem('pcs_admin_token')
+      let userStr = localStorage.getItem('pcs_admin_user')
+
+      if (!token && import.meta.env.VITE_DEMO_MODE === 'true') {
+        token = 'demo-jwt-token-pepinieraciumbrud'
+        const demoUser = {
+          id: 1,
+          username: 'pepinieraciumbrud',
+          email: 'contact@pepinieraciumbrud.ro',
+          first_name: 'Administrator',
+          last_name: 'Pepiniera Ciumbrud',
+          roles: ['administrator']
+        }
+        userStr = JSON.stringify(demoUser)
+        localStorage.setItem('pcs_admin_token', token)
+        localStorage.setItem('pcs_admin_user', userStr)
+      }
+
       if (token) {
         this.token = token
         if (userStr) {

@@ -55,22 +55,61 @@ onMounted(() => {
         <!-- Empty cart message -->
         <div
           v-if="!cartStore.items || cartStore.items.length === 0"
-          class="h-full flex flex-col items-center justify-center text-center py-12"
+          class="h-full flex flex-col items-center justify-center text-center py-10 px-2"
         >
-          <div class="w-20 h-20 rounded-full bg-surface-warm flex items-center justify-center text-3xl mb-4">
-            🛒
+          <div class="w-20 h-20 rounded-2xl overflow-hidden bg-surface-warm border border-border shadow-sm mb-4">
+            <img src="/images/teahibrizi.webp" alt="Trandafiri Pepiniera Ciumbrud" class="w-full h-full object-cover" />
           </div>
-          <h3 class="font-serif text-lg font-bold text-text mb-1">Coșul este gol</h3>
-          <p class="text-xs text-text-muted max-w-xs mb-6">
-            Nu ați adăugat încă niciun produs. Explorați colecția noastră de pomi și trandafiri!
+          <h3 class="font-serif text-xl font-bold text-primary-dark mb-1.5">Coșul tău este gol</h3>
+          <p class="text-xs sm:text-sm text-text-muted max-w-xs mb-6 leading-relaxed">
+            Nu ați adăugat încă niciun produs. Începeți cu trandafirii noștri nobili din Ciumbrud sau explorați întregul catalog!
           </p>
-          <AppButton
-            variant="outline"
-            to="/produse"
-            @click="cartStore.closeDrawer()"
-          >
-            Vezi Produsele
-          </AppButton>
+          <div class="w-full max-w-xs space-y-2.5">
+            <AppButton
+              variant="primary"
+              to="/produse?category=trandafiri"
+              class="w-full"
+              @click="cartStore.closeDrawer()"
+            >
+              Vezi Trandafirii
+            </AppButton>
+            <AppButton
+              variant="secondary"
+              to="/produse"
+              class="w-full"
+              @click="cartStore.closeDrawer()"
+            >
+              Explorează Tot Catalogul
+            </AppButton>
+          </div>
+          <div class="mt-6 pt-5 border-t border-border/70 w-full max-w-xs">
+            <span class="block text-[11px] font-semibold uppercase tracking-wider text-text-muted mb-2.5">
+              Categorii rapide
+            </span>
+            <div class="flex flex-wrap items-center justify-center gap-1.5">
+              <NuxtLink
+                to="/produse?category=pomi-fructiferi"
+                @click="cartStore.closeDrawer()"
+                class="px-3 py-1 rounded-full text-xs font-medium bg-surface-warm hover:bg-primary hover:text-white text-text border border-border transition-colors"
+              >
+                Pomi Fructiferi
+              </NuxtLink>
+              <NuxtLink
+                to="/produse?category=arbusti-fructiferi"
+                @click="cartStore.closeDrawer()"
+                class="px-3 py-1 rounded-full text-xs font-medium bg-surface-warm hover:bg-primary hover:text-white text-text border border-border transition-colors"
+              >
+                Arbuști Fructiferi
+              </NuxtLink>
+              <NuxtLink
+                to="/produse?category=arbusti-ornamentali"
+                @click="cartStore.closeDrawer()"
+                class="px-3 py-1 rounded-full text-xs font-medium bg-surface-warm hover:bg-primary hover:text-white text-text border border-border transition-colors"
+              >
+                Ornamentali
+              </NuxtLink>
+            </div>
+          </div>
         </div>
 
         <!-- Items list -->

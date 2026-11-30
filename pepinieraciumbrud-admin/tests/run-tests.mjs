@@ -22,7 +22,8 @@ try {
       '@': join(rootDir, 'src')
     },
     define: {
-      'import.meta.env.VITE_API_BASE': JSON.stringify('http://localhost/wp-json/pcs/v1')
+      'import.meta.env.VITE_API_BASE': JSON.stringify('http://localhost/wp-json/pcs/v1'),
+      'import.meta.env.VITE_DEMO_MODE': JSON.stringify('false')
     }
   })
 

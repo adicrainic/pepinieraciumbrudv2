@@ -10,29 +10,44 @@ export const useCookieConsent = () => {
     default: () => null
   })
 
+  const consentState = useState<CookieConsentChoice>('pcs_cookie_consent_state', () => consentCookie.value ?? null)
   const isPreferencesOpen = useState<boolean>('pcs_cookie_preferences_open', () => false)
+  const isDetailsOpen = useState<boolean>('pcs_cookie_details_open', () => false)
+
+  if (consentCookie.value && consentState.value !== consentCookie.value) {
+    consentState.value = consentCookie.value
+  }
 
   // Synchronize with localStorage only after client mount (or on client) without mutating SSR hydration state
   if (import.meta.client) {
     try {
       const stored = window.localStorage.getItem(COOKIE_CONSENT_KEY) as CookieConsentChoice
-      if (!consentCookie.value && (stored === 'all' || stored === 'necessary')) {
-        consentCookie.value = stored
-      } else if (consentCookie.value && stored !== consentCookie.value) {
-        window.localStorage.setItem(COOKIE_CONSENT_KEY, consentCookie.value)
+      const activeChoice = consentCookie.value || consentState.value || ((stored === 'all' || stored === 'necessary') ? stored : null)
+      if (activeChoice === 'all' || activeChoice === 'necessary') {
+        if (consentCookie.value !== activeChoice) {
+          consentCookie.value = activeChoice
+        }
+        if (consentState.value !== activeChoice) {
+          consentState.value = activeChoice
+        }
+        if (stored !== activeChoice) {
+          window.localStorage.setItem(COOKIE_CONSENT_KEY, activeChoice)
+        }
       }
     } catch {
       // Ignore storage access errors in private browsing
     }
   }
 
-  const hasDecided = computed(() => consentCookie.value === 'all' || consentCookie.value === 'necessary')
-  const hasAnalyticsConsent = computed(() => consentCookie.value === 'all')
+  const hasDecided = computed(() => consentState.value === 'all' || consentState.value === 'necessary')
+  const hasAnalyticsConsent = computed(() => consentState.value === 'all')
   const shouldShowBanner = computed(() => !hasDecided.value || isPreferencesOpen.value)
 
   const setConsent = (choice: 'all' | 'necessary') => {
     consentCookie.value = choice
+    consentState.value = choice
     isPreferencesOpen.value = false
+    isDetailsOpen.value = false
     if (import.meta.client) {
       try {
         window.localStorage.setItem(COOKIE_CONSENT_KEY, choice)
@@ -46,19 +61,20 @@ export const useCookieConsent = () => {
   const acceptNecessaryOnly = () => setConsent('necessary')
   const openPreferences = () => {
     isPreferencesOpen.value = true
+    isDetailsOpen.value = true
   }
   const closePreferences = () => {
-    if (hasDecided.value) {
-      isPreferencesOpen.value = false
-    }
+    isPreferencesOpen.value = false
+    isDetailsOpen.value = false
   }
 
   return {
-    consent: consentCookie,
+    consent: consentState,
     hasDecided,
     hasAnalyticsConsent,
     shouldShowBanner,
     isPreferencesOpen,
+    isDetailsOpen,
     acceptAll,
     acceptNecessaryOnly,
     openPreferences,

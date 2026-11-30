@@ -601,8 +601,47 @@ final class PCS_API {
     }
 
     /**
-     * Ensure Store API product queries always place in-stock items before out-of-stock items
-     * while preserving the secondary sort order (date, price, title, etc.).
+     * Get cached list of product IDs belonging to the 'trandafiri' category (and its child categories)
+     * so default Store API catalog queries can prioritize roses first.
+     *
+     * @return int[]
+     */
+    private function get_rose_product_ids(): array {
+        static $cached_ids = null;
+        if ( null !== $cached_ids ) {
+            return $cached_ids;
+        }
+
+        $rose_term = get_term_by( 'slug', 'trandafiri', 'product_cat' );
+        if ( ! $rose_term || is_wp_error( $rose_term ) ) {
+            $cached_ids = [];
+            return $cached_ids;
+        }
+
+        $term_ids   = get_term_children( (int) $rose_term->term_id, 'product_cat' );
+        $term_ids   = is_wp_error( $term_ids ) ? [] : array_map( 'intval', $term_ids );
+        $term_ids[] = (int) $rose_term->term_id;
+        $term_ids   = array_values( array_unique( array_filter( $term_ids ) ) );
+
+        if ( empty( $term_ids ) ) {
+            $cached_ids = [];
+            return $cached_ids;
+        }
+
+        $objs = get_objects_in_term( $term_ids, 'product_cat' );
+        if ( is_wp_error( $objs ) || ! is_array( $objs ) ) {
+            $cached_ids = [];
+            return $cached_ids;
+        }
+
+        $cached_ids = array_values( array_unique( array_filter( array_map( 'intval', $objs ) ) ) );
+        return $cached_ids;
+    }
+
+    /**
+     * Ensure Store API product queries always place in-stock items before out-of-stock items,
+     * and on default unfiltered catalog landing queries (orderby=date without a category filter)
+     * place roses ('trandafiri') first before other garden plants while preserving secondary sort order.
      */
     public function filter_store_api_outofstock_last_clauses( array $clauses, \WP_Query $wp_query ): array {
         $post_type = $wp_query->get( 'post_type' );
@@ -623,12 +662,28 @@ final class PCS_API {
         }
 
         $stock_order_clause = "CASE WHEN wc_product_meta_lookup.stock_status = 'outofstock' THEN 1 ELSE 0 END ASC";
-        $existing_orderby   = trim( (string) ( $clauses['orderby'] ?? '' ) );
+
+        $req_orderby  = $this->current_rest_request ? (string) ( $this->current_rest_request->get_param( 'orderby' ) ?? '' ) : ( isset( $_GET['orderby'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['orderby'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $req_category = $this->current_rest_request ? (string) ( $this->current_rest_request->get_param( 'category' ) ?? '' ) : ( isset( $_GET['category'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['category'] ) ) : '' ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+        $is_default_sort = ( '' === $req_orderby || 'date' === $req_orderby || 'menu_order' === $req_orderby );
+        $priority_clauses = [ $stock_order_clause ];
+
+        if ( $is_default_sort && '' === $req_category ) {
+            $rose_ids = $this->get_rose_product_ids();
+            if ( ! empty( $rose_ids ) ) {
+                $id_list            = implode( ',', $rose_ids );
+                $priority_clauses[] = "CASE WHEN {$wpdb->posts}.ID IN ({$id_list}) THEN 0 ELSE 1 END ASC";
+            }
+        }
+
+        $prefix_orderby   = implode( ', ', $priority_clauses );
+        $existing_orderby = trim( (string) ( $clauses['orderby'] ?? '' ) );
 
         if ( ! str_contains( $existing_orderby, 'wc_product_meta_lookup.stock_status' ) ) {
             $clauses['orderby'] = '' !== $existing_orderby
-                ? "{$stock_order_clause}, {$existing_orderby}"
-                : $stock_order_clause;
+                ? "{$prefix_orderby}, {$existing_orderby}"
+                : $prefix_orderby;
         }
 
         return $clauses;

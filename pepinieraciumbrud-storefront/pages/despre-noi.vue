@@ -61,7 +61,7 @@ const timeline = [
 const teamMembers = [
   {
     role: 'Generația I · Fondatori & Meșteri Altoitori',
-    name: 'Familia & Meșterii Altoitori din Ciumbrud',
+    name: 'Familia Megyesi & Meșterii Altoitori',
     focus: 'Selecția portaltoilor, altoirea în oculaj și autenticitatea soiurilor',
     bio: 'Cu zeci de mii de puieți altoiți manual în fiecare vară, păstrează rigoarea meșteșugului tradițional din Ciumbrud: alegerea mugurelui sănătos, tăietura curată și îngrijirea rândurilor din lunca Mureșului.',
     badge: 'Meșteșugul altoirii',
@@ -177,7 +177,7 @@ const craftSteps = [
               <figcaption class="absolute bottom-0 inset-x-0 p-5 sm:p-6 text-white flex items-end justify-between gap-4">
                 <div>
                   <span class="text-xs sm:text-sm uppercase tracking-wide text-rose-200 font-semibold block mb-1">
-                    Lunca Mureșului · Județul Alba
+                    Ciumbrud · Județul Alba
                   </span>
                   <p class="font-serif text-xl sm:text-2xl font-medium">
                     Câmpurile de trandafiri din Ciumbrud la răsărit
@@ -196,7 +196,7 @@ const craftSteps = [
                   „Un puiet bun se cunoaște după rădăcină și după punctul de altoire. Nu trimitem spre niciun client o plantă pe care nu am planta-o în propria noastră livadă.”
                 </p>
                 <div class="mt-4 pt-3 border-t border-border/60 flex items-center justify-between text-xs text-text-muted">
-                  <span class="font-semibold text-text">Familia Pepinierei Ciumbrud</span>
+                  <span class="font-semibold text-text">Familia Megyesi · Pepiniera Ciumbrud</span>
                   <span>Ciumbrud, jud. Alba</span>
                 </div>
               </div>
@@ -392,7 +392,10 @@ const craftSteps = [
                   :href="`tel:${(settings.contact_phone || '+40 765 152 832').replace(/\s+/g, '')}`"
                   class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-primary text-white text-xs sm:text-sm uppercase tracking-wide font-semibold hover:bg-primary-dark transition-colors shadow-sm min-h-[44px]"
                 >
-                  <span>📞 {{ settings.contact_phone || '+40 765 152 832' }}</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                  <span>{{ settings.contact_phone || '+40 765 152 832' }}</span>
                 </a>
                 <a
                   :href="whatsappUrl"
@@ -400,7 +403,10 @@ const craftSteps = [
                   rel="noopener noreferrer"
                   class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-border text-text hover:border-primary text-xs sm:text-sm uppercase tracking-wide font-semibold transition-colors min-h-[44px]"
                 >
-                  <span>💬 Scrie-ne pe WhatsApp</span>
+                  <svg class="w-4 h-4 text-primary shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                  </svg>
+                  <span>Scrie-ne pe WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -412,7 +418,7 @@ const craftSteps = [
               <div class="relative flex-1 min-h-[18rem] overflow-hidden">
                 <img
                   src="/images/ciumbrud_family_team.jpg"
-                  alt="Familia și echipa de horticultori a Pepinierei Ciumbrud"
+                  alt="Familia Megyesi — fondatorii Pepinierei Ciumbrud (tată, mamă și fiică) — în mijlocul culturii de trandafiri"
                   class="absolute inset-0 w-full h-full object-cover object-[center_88%]"
                   loading="lazy"
                 />
@@ -420,14 +426,14 @@ const craftSteps = [
               <figcaption class="p-5 sm:p-6 bg-surface-warm border-t border-border">
                 <div class="flex items-center justify-between gap-3 mb-1">
                   <span class="font-serif text-xl font-semibold text-primary-dark">
-                    Echipa Pepinierei Ciumbrud
+                    Familia Megyesi · Pepiniera Ciumbrud
                   </span>
                   <span class="text-xs sm:text-sm font-semibold uppercase tracking-wide text-leaf-700 bg-leaf-50 px-3 py-1 rounded-full border border-leaf-100">
-                    Cultivatori direcți
+                    Pepinieră de familie
                   </span>
                 </div>
                 <p class="text-xs sm:text-sm text-text-muted leading-relaxed">
-                  În câmpurile noastre din Ciumbrud, la verificarea înfloririi și autenticității soiurilor de trandafiri.
+                  Două generații împreună — părinții și fiica — în mijlocul culturii noastre de trandafiri din Ciumbrud, unde îngrijim personal fiecare parcelă, de la altoire până la expediere.
                 </p>
               </figcaption>
             </figure>

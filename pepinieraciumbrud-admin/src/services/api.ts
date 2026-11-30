@@ -1,6 +1,8 @@
 import axios from 'axios'
+import { createDemoAdminAdapter } from './demoAdminAdapter'
 
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://localhost/pepinieraciumbrudV2/pepinieraciumbrudshop/wp-json/pcs/v1'
+const API_BASE = import.meta.env?.VITE_API_BASE || 'http://localhost/pepinieraciumbrudV2/pepinieraciumbrudshop/wp-json/pcs/v1'
+const IS_DEMO_MODE = import.meta.env?.VITE_DEMO_MODE === 'true'
 
 type RequestCountListener = (count: number) => void
 let activeAdminRequests = 0
@@ -26,6 +28,7 @@ export const onAdminRequestCountChange = (fn: RequestCountListener) => {
 
 export const api = axios.create({
   baseURL: API_BASE,
+  adapter: IS_DEMO_MODE ? createDemoAdminAdapter() : undefined,
   headers: {
     'Content-Type': 'application/json',
     'Accept': 'application/json'

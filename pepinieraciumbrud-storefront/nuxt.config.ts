@@ -1,3 +1,7 @@
+import { DEMO_PRODUCTS } from './data/demoCatalog'
+
+const isDemoMode = process.env.NUXT_PUBLIC_DEMO_MODE === 'true'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
@@ -10,11 +14,36 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
+      demoMode: isDemoMode,
       apiBase: process.env.NUXT_PUBLIC_API_BASE || 'http://localhost/pepinieraciumbrudV2/pepinieraciumbrudshop/wp-json/wc/store/v1',
       wpBase: process.env.NUXT_PUBLIC_WP_BASE || 'http://localhost/pepinieraciumbrudV2/pepinieraciumbrudshop/wp-json',
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'http://pepinieraciumbrud.local',
     },
   },
+
+  nitro: isDemoMode
+    ? {
+        prerender: {
+          crawlLinks: true,
+          failOnError: false,
+          routes: [
+            '/',
+            '/produse',
+            '/despre-noi',
+            '/contact',
+            '/garantie',
+            '/livrare-si-plata',
+            '/termeni-si-conditii',
+            '/politica-de-confidentialitate',
+            '/cos',
+            '/comanda',
+            '/confirmare',
+            '/sitemap.xml',
+            ...DEMO_PRODUCTS.map((p) => `/produse/${p.slug}`),
+          ],
+        },
+      }
+    : undefined,
 
   app: {
     head: {

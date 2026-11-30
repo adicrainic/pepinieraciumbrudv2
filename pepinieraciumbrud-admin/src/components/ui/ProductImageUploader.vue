@@ -345,10 +345,10 @@ onMounted(() => {
           </p>
         </div>
 
-        <div class="flex items-center gap-2 pt-1">
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1">
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors shadow-sm"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 sm:py-1.5 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors shadow-sm"
             @click.stop="openModal('upload')"
           >
             <span>⬆️</span>
@@ -357,7 +357,7 @@ onMounted(() => {
 
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors shadow-sm"
+            class="inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 bg-white border border-gray-300 rounded-xl text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors shadow-sm"
             @click.stop="openModal('library')"
           >
             <span>📁 Galerie</span>
@@ -383,35 +383,35 @@ onMounted(() => {
         @click.self="closeModal"
       >
         <div
-          class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-gray-100 overflow-hidden flex flex-col max-h-[90vh]"
+          class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-gray-100 overflow-hidden flex flex-col max-h-[92vh]"
           @click.stop
         >
           <!-- Modal Header -->
-          <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
-            <div>
-              <h3 class="font-serif font-bold text-base text-gray-900 flex items-center gap-2">
+          <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+            <div class="min-w-0 pr-2">
+              <h3 class="font-serif font-bold text-sm sm:text-base text-gray-900 flex items-center gap-2">
                 <span>🖼️</span>
-                <span>Configurare Imagine Produs</span>
+                <span class="truncate">Configurare Imagine Produs</span>
               </h3>
-              <p class="text-xs text-gray-500 mt-0.5">
+              <p class="text-[11px] sm:text-xs text-gray-500 mt-0.5 truncate">
                 Stocare locală pe server în directorul de fișiere multimedia
               </p>
             </div>
             <button
               type="button"
               @click="closeModal"
-              class="w-8 h-8 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 flex items-center justify-center text-lg transition-colors"
+              class="w-8 h-8 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 flex items-center justify-center text-lg transition-colors flex-shrink-0"
             >
               ✕
             </button>
           </div>
 
           <!-- Modal Tabs -->
-          <div class="flex border-b border-gray-100 px-6 bg-white gap-4 text-xs font-semibold">
+          <div class="flex border-b border-gray-100 px-3 sm:px-6 bg-white gap-2 sm:gap-4 text-xs font-semibold overflow-x-auto">
             <button
               type="button"
               @click="activeTab = 'upload'"
-              class="py-3 border-b-2 transition-colors flex items-center gap-1.5"
+              class="py-3 px-1 border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap"
               :class="activeTab === 'upload' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-800'"
             >
               <span>⬆️</span>
@@ -420,7 +420,7 @@ onMounted(() => {
             <button
               type="button"
               @click="openModal('library')"
-              class="py-3 border-b-2 transition-colors flex items-center gap-1.5"
+              class="py-3 px-1 border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap"
               :class="activeTab === 'library' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-800'"
             >
               <span>📁</span>
@@ -429,7 +429,7 @@ onMounted(() => {
             <button
               type="button"
               @click="activeTab = 'url'"
-              class="py-3 border-b-2 transition-colors flex items-center gap-1.5"
+              class="py-3 px-1 border-b-2 transition-colors flex items-center gap-1.5 whitespace-nowrap"
               :class="activeTab === 'url' ? 'border-primary text-primary' : 'border-transparent text-gray-500 hover:text-gray-800'"
             >
               <span>🔗</span>
@@ -438,7 +438,7 @@ onMounted(() => {
           </div>
 
           <!-- Modal Body -->
-          <div class="p-6 overflow-y-auto flex-1">
+          <div class="p-4 sm:p-6 overflow-y-auto flex-1">
             <!-- TAB 1: UPLOAD FORM -->
             <div v-if="activeTab === 'upload'" class="space-y-4">
               <!-- Dropzone or Selected File Preview -->
@@ -658,12 +658,12 @@ onMounted(() => {
           </div>
 
           <!-- Modal Footer -->
-          <div class="px-6 py-4 border-t border-gray-100 bg-gray-50/50 flex items-center justify-between">
+          <div class="px-4 sm:px-6 py-3.5 sm:py-4 border-t border-gray-100 bg-gray-50/50 flex items-center justify-between gap-2">
             <button
               type="button"
               @click="closeModal"
               :disabled="isUploading"
-              class="px-4 py-2 border border-gray-300 rounded-xl text-xs font-semibold text-gray-700 hover:bg-gray-100 disabled:opacity-50"
+              class="px-3.5 sm:px-4 py-2 border border-gray-300 rounded-xl text-xs font-semibold text-gray-700 hover:bg-gray-100 disabled:opacity-50"
             >
               Anulează
             </button>
@@ -674,7 +674,7 @@ onMounted(() => {
                 type="button"
                 :disabled="!selectedFile || isUploading"
                 @click="uploadSelectedFile"
-                class="px-5 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors shadow-sm disabled:opacity-50 flex items-center gap-1.5"
+                class="px-4 sm:px-5 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors shadow-sm disabled:opacity-50 flex items-center gap-1.5"
               >
                 <span v-if="isUploading">Se încarcă...</span>
                 <span v-else>Încarcă pe Server</span>
@@ -685,9 +685,9 @@ onMounted(() => {
                 type="button"
                 :disabled="!selectedLibraryItem"
                 @click="confirmLibrarySelection"
-                class="px-5 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors shadow-sm disabled:opacity-50"
+                class="px-4 sm:px-5 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors shadow-sm disabled:opacity-50"
               >
-                Folosește Imaginea Selectată
+                Folosește Imaginea
               </button>
 
               <button
@@ -695,7 +695,7 @@ onMounted(() => {
                 type="button"
                 :disabled="!customUrlInput.trim()"
                 @click="applyCustomUrl"
-                class="px-5 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors shadow-sm disabled:opacity-50"
+                class="px-4 sm:px-5 py-2 bg-primary text-white rounded-xl text-xs font-semibold hover:bg-primary-dark transition-colors shadow-sm disabled:opacity-50"
               >
                 Salvează URL
               </button>

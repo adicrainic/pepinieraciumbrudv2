@@ -7,7 +7,7 @@ const authStore = useAuthStore()
 const router = useRouter()
 
 const username = ref('pepinieraciumbrud')
-const password = ref('')
+const password = ref(import.meta.env.VITE_DEMO_MODE === 'true' ? 'demo2026' : '')
 const errorMessage = ref('')
 const loading = ref(false)
 
@@ -32,8 +32,8 @@ const handleLogin = async () => {
 </script>
 
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-[#F3F4F6] p-4">
-    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl border border-gray-200 p-8 sm:p-10">
+  <div class="min-h-screen flex items-center justify-center bg-[#F3F4F6] p-3.5 sm:p-4">
+    <div class="max-w-md w-full bg-white rounded-2xl sm:rounded-3xl shadow-xl border border-gray-200 p-6 sm:p-10">
       <div class="text-center mb-8">
         <div class="w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center text-3xl mx-auto mb-4 shadow-md">
           🌿

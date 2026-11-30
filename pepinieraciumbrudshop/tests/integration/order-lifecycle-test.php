@@ -604,6 +604,17 @@ try {
         'GET /wc/store/v1/products lists all in-stock products before out-of-stock products'
     );
 
+    $first_product_cats = array_column( (array) ( $catalog_order_data[0]['categories'] ?? [] ), 'slug' );
+    $first_is_rose      = in_array( 'trandafiri', $first_product_cats, true )
+        || in_array( 'teahibrizi', $first_product_cats, true )
+        || in_array( 'urcatori', $first_product_cats, true );
+
+    assert_step(
+        $first_is_rose,
+        'GET /wc/store/v1/products default catalog order places roses (trandafiri) first',
+        $catalog_order_data[0]['name'] ?? null
+    );
+
 } finally {
     // -------------------------------------------------------------------------
     // 9. Teardown / Cleanup

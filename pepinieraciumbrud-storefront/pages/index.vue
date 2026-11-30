@@ -237,22 +237,6 @@ const steps = [
     text: 'Coletul ajunge prin curier rapid oriunde în România, însoțit de ghidul de plantare și garanția de prindere 100%.'
   },
 ]
-
-// Seasonal planting newsletter & updates form state
-const newsletterEmail = ref('')
-const newsletterSubmitted = ref(false)
-const newsletterError = ref('')
-
-const handleNewsletterSubmit = () => {
-  newsletterError.value = ''
-  const email = newsletterEmail.value.trim()
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    newsletterError.value = 'Te rugăm să introduci o adresă de email validă.'
-    return
-  }
-  newsletterSubmitted.value = true
-  newsletterEmail.value = ''
-}
 </script>
 
 <template>
@@ -397,7 +381,7 @@ const handleNewsletterSubmit = () => {
                   :to="pill.to"
                   class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-border hover:border-primary hover:text-primary transition-colors min-h-[38px]"
                 >
-                  <span>🌹</span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-primary/60 shrink-0" aria-hidden="true"></span>
                   <span>{{ pill.label }}</span>
                 </NuxtLink>
               </div>
@@ -470,9 +454,92 @@ const handleNewsletterSubmit = () => {
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 4. TRUST — Benefits Band + Satul Trandafirilor Heritage & Guarantee       -->
+    <!-- 4. CHOOSE — Other Categories (Fruit Trees, Berry Bushes, Ornamentals)     -->
     <!-- ========================================================================= -->
-    <section id="incredere-garantie" class="bg-white border-y border-primary/15">
+    <section id="alte-categorii" class="py-20 sm:py-24 bg-white border-t border-border/60 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-14 gap-4">
+          <div>
+            <span class="section-eyebrow">Completează Grădina și Livada</span>
+            <h2 class="section-title max-w-2xl">
+              Pomi fructiferi, arbuști de cultură și plante ornamentale
+            </h2>
+            <p class="text-text-muted text-sm sm:text-base mt-2 max-w-2xl font-light">
+              Pe lângă trandafirii nobili, cultivăm în câmpurile din Ciumbrud zeci de soiuri de pomi fructiferi altoiți și arbuști aclimatizați.
+            </p>
+          </div>
+          <NuxtLink
+            to="/produse"
+            class="link-underline text-xs sm:text-sm uppercase tracking-wide font-semibold text-primary inline-flex items-center gap-2 pb-1 self-start md:self-auto min-h-[44px]"
+          >
+            Vezi toate categoriile <span>→</span>
+          </NuxtLink>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+          <div
+            v-for="(c, i) in otherCategoryCards"
+            :key="c.to"
+            class="group relative bg-surface-card rounded-3xl border border-border/80 hover:border-primary/60 shadow-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full p-5 sm:p-6"
+          >
+            <NuxtLink
+              :to="c.to"
+              class="overflow-hidden aspect-[4/3] bg-white relative mb-5 rounded-2xl transition-all duration-300 block shrink-0"
+            >
+              <img
+                :src="c.img"
+                :alt="c.title"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+              <span
+                v-if="c.count"
+                class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-black/65 text-white backdrop-blur-sm"
+              >
+                {{ c.count }} soiuri
+              </span>
+            </NuxtLink>
+
+            <div class="flex items-baseline gap-2.5 mb-2.5">
+              <span class="font-serif italic text-accent text-lg flex-shrink-0">0{{ i + 1 }}</span>
+              <NuxtLink :to="c.to" class="font-serif text-2xl sm:text-3xl font-medium text-text group-hover:text-primary transition-colors duration-300 flex items-center justify-between w-full">
+                <span>{{ c.title }}</span>
+                <span class="text-accent text-base inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+              </NuxtLink>
+            </div>
+
+            <p class="text-sm text-text-muted leading-relaxed mb-4">
+              {{ c.text }}
+            </p>
+
+            <!-- Subcategory chips -->
+            <div v-if="c.sublinks && c.sublinks.length" class="mb-5 flex flex-wrap gap-1.5">
+              <NuxtLink
+                v-for="sub in c.sublinks"
+                :key="sub.to + sub.label"
+                :to="sub.to"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-border/70 text-text hover:bg-primary hover:border-primary hover:text-white transition-colors"
+              >
+                {{ sub.label }}
+              </NuxtLink>
+            </div>
+
+            <NuxtLink
+              :to="c.to"
+              class="mt-auto pt-3.5 border-t border-border/60 flex items-center justify-between text-xs sm:text-sm uppercase tracking-wide font-semibold text-primary group-hover:text-accent transition-colors min-h-[36px]"
+            >
+              <span>Explorează soiurile</span>
+              <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </NuxtLink>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- 5. TRUST — Benefits Band + Satul Trandafirilor Heritage & Guarantee       -->
+    <!-- ========================================================================= -->
+    <section id="incredere-garantie" class="bg-surface-warm border-y border-primary/15">
       <!-- 4 Pillars Trust Band -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 border-b border-border/60">
         <div
@@ -513,7 +580,7 @@ const handleNewsletterSubmit = () => {
               <div
                 v-for="(item, idx) in villageHighlights"
                 :key="item.title"
-                class="bg-surface-warm/70 rounded-2xl p-4 border border-border/80 shadow-sm"
+                class="bg-white rounded-2xl p-4 border border-border/80 shadow-sm"
               >
                 <span class="font-serif italic text-accent text-lg block mb-1">0{{ idx + 1 }}</span>
                 <h3 class="font-serif text-lg font-semibold text-primary-dark leading-snug mb-1.5">
@@ -531,7 +598,10 @@ const handleNewsletterSubmit = () => {
                 to="/garantie"
                 class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-white hover:bg-primary-dark text-xs sm:text-sm uppercase tracking-wider font-semibold shadow-sm transition-colors min-h-[44px]"
               >
-                <span>🛡️ Garanția de prindere 100%</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+                </svg>
+                <span>Garanția de prindere 100%</span>
                 <span>→</span>
               </NuxtLink>
               <AppButton variant="outline" to="/despre-noi">
@@ -611,89 +681,6 @@ const handleNewsletterSubmit = () => {
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 5. CHOOSE — Other Categories (Fruit Trees, Berry Bushes, Ornamentals)     -->
-    <!-- ========================================================================= -->
-    <section id="alte-categorii" class="py-20 sm:py-24 bg-surface-warm relative overflow-hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 sm:mb-14 gap-4">
-          <div>
-            <span class="section-eyebrow">Completează Grădina și Livada</span>
-            <h2 class="section-title max-w-2xl">
-              Pomi fructiferi, arbuști de cultură și plante ornamentale
-            </h2>
-            <p class="text-text-muted text-sm sm:text-base mt-2 max-w-2xl font-light">
-              Pe lângă trandafirii nobili, cultivăm în câmpurile din Ciumbrud zeci de soiuri de pomi fructiferi altoiți și arbuști aclimatizați.
-            </p>
-          </div>
-          <NuxtLink
-            to="/produse"
-            class="link-underline text-xs sm:text-sm uppercase tracking-wide font-semibold text-primary inline-flex items-center gap-2 pb-1 self-start md:self-auto min-h-[44px]"
-          >
-            Vezi toate categoriile <span>→</span>
-          </NuxtLink>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6 sm:gap-8 items-stretch">
-          <div
-            v-for="(c, i) in otherCategoryCards"
-            :key="c.to"
-            class="group relative bg-white rounded-3xl border border-border/80 hover:border-primary/60 shadow-sm hover:shadow-soft transition-all duration-300 flex flex-col h-full p-5 sm:p-6"
-          >
-            <NuxtLink
-              :to="c.to"
-              class="overflow-hidden aspect-[4/3] bg-surface-warm relative mb-5 rounded-2xl transition-all duration-300 block shrink-0"
-            >
-              <img
-                :src="c.img"
-                :alt="c.title"
-                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                loading="lazy"
-              />
-              <span
-                v-if="c.count"
-                class="absolute bottom-3 right-3 px-3 py-1 rounded-full text-xs font-semibold bg-black/65 text-white backdrop-blur-sm"
-              >
-                {{ c.count }} soiuri
-              </span>
-            </NuxtLink>
-
-            <div class="flex items-baseline gap-2.5 mb-2.5">
-              <span class="font-serif italic text-accent text-lg flex-shrink-0">0{{ i + 1 }}</span>
-              <NuxtLink :to="c.to" class="font-serif text-2xl sm:text-3xl font-medium text-text group-hover:text-primary transition-colors duration-300 flex items-center justify-between w-full">
-                <span>{{ c.title }}</span>
-                <span class="text-accent text-base inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </NuxtLink>
-            </div>
-
-            <p class="text-sm text-text-muted leading-relaxed mb-4">
-              {{ c.text }}
-            </p>
-
-            <!-- Subcategory chips -->
-            <div v-if="c.sublinks && c.sublinks.length" class="mb-5 flex flex-wrap gap-1.5">
-              <NuxtLink
-                v-for="sub in c.sublinks"
-                :key="sub.to + sub.label"
-                :to="sub.to"
-                class="px-2.5 py-1 rounded-lg text-xs font-medium bg-surface-warm text-text hover:bg-primary hover:text-white transition-colors"
-              >
-                {{ sub.label }}
-              </NuxtLink>
-            </div>
-
-            <NuxtLink
-              :to="c.to"
-              class="mt-auto pt-3.5 border-t border-border/60 flex items-center justify-between text-xs sm:text-sm uppercase tracking-wide font-semibold text-primary group-hover:text-accent transition-colors min-h-[36px]"
-            >
-              <span>Explorează soiurile</span>
-              <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-            </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================= -->
     <!-- 6. BUY — How Delivery Works (Steps + Packaging & Shipping Reassurance)    -->
     <!-- ========================================================================= -->
     <section id="cum-livram" class="py-20 sm:py-24 bg-white border-t border-border/60">
@@ -746,69 +733,6 @@ const handleNewsletterSubmit = () => {
               <span>Detalii livrare &amp; plată</span>
               <span>→</span>
             </NuxtLink>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================= -->
-    <!-- 7. NEWSLETTER & PLANTING CALENDAR — Pre-Footer Conversion & Retention     -->
-    <!-- ========================================================================= -->
-    <section id="newsletter-calendar" class="py-16 sm:py-20 bg-surface-warm border-t border-border/80 relative overflow-hidden">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-white rounded-3xl border border-border shadow-soft p-6 sm:p-10 lg:p-12">
-          <div class="grid lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7 space-y-3">
-              <span class="section-eyebrow">Jurnalul Grădinarului · Newsletter</span>
-              <h2 class="font-serif text-3xl sm:text-4xl font-medium text-primary-dark leading-tight">
-                Primește calendarul lucrărilor de sezon și noutățile din pepinieră
-              </h2>
-              <p class="text-sm sm:text-base text-text-muted font-light leading-relaxed">
-                Abonează-te gratuit pentru a afla când deschidem campaniile de plantare de toamnă și primăvară, ce soiuri noi de trandafiri intră în stoc și sfaturi practice de îngrijire.
-              </p>
-            </div>
-
-            <div class="lg:col-span-5">
-              <div
-                v-if="newsletterSubmitted"
-                class="p-5 rounded-2xl bg-leaf-50 border border-leaf-300 text-leaf-900 space-y-1.5"
-                role="status"
-              >
-                <div class="font-serif text-xl font-semibold flex items-center gap-2">
-                  <span>🌿</span>
-                  <span>Mulțumim pentru abonare!</span>
-                </div>
-                <p class="text-xs sm:text-sm text-leaf-700 leading-relaxed">
-                  Te-am înregistrat în lista Pepinierei Ciumbrud. Vei primi sfaturi de plantare și alerte de stoc la începutul fiecărui sezon.
-                </p>
-              </div>
-
-              <form v-else @submit.prevent="handleNewsletterSubmit" class="space-y-3" novalidate>
-                <label for="home-newsletter-email" class="sr-only">Adresa ta de email</label>
-                <div class="flex flex-col sm:flex-row gap-2.5">
-                  <input
-                    id="home-newsletter-email"
-                    v-model="newsletterEmail"
-                    type="email"
-                    required
-                    placeholder="Adresa ta de email..."
-                    class="flex-1 px-4 py-3.5 rounded-xl border border-border bg-surface-warm/60 text-sm text-text placeholder:text-text-light focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 min-h-[46px]"
-                  />
-                  <button
-                    type="submit"
-                    class="px-6 py-3.5 rounded-xl bg-primary hover:bg-primary-dark text-white text-xs sm:text-sm uppercase tracking-wider font-semibold transition-colors shadow-sm shrink-0 min-h-[46px]"
-                  >
-                    Abonează-mă
-                  </button>
-                </div>
-                <p v-if="newsletterError" class="text-xs text-primary font-medium">
-                  {{ newsletterError }}
-                </p>
-                <p class="text-xs text-text-light leading-snug">
-                  Fără spam — trimitem doar 2–3 mesaje utile pe sezon. Te poți dezabona oricând.
-                </p>
-              </form>
-            </div>
           </div>
         </div>
       </div>

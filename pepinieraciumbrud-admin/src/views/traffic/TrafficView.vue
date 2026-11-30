@@ -120,29 +120,29 @@ const formatDateRo = (isoDate?: string): string => {
 
 <template>
   <AdminLayout>
-    <div class="space-y-8">
+    <div class="space-y-6 sm:space-y-8">
       <!-- Header & Period Controls -->
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4">
         <div>
-          <h1 class="text-2xl font-serif font-bold text-gray-900">
+          <h1 class="text-xl sm:text-2xl font-serif font-bold text-gray-900">
             Trafic & Vizitatori
           </h1>
           <p class="text-xs text-gray-500 mt-1">
             Statistici magazin public (fără cookie-uri, 100% compatibil GDPR)
-            <span v-if="data?.date_range" class="text-gray-400">
+            <span v-if="data?.date_range" class="text-gray-400 block sm:inline">
               • {{ formatDateRo(data.date_range.start_date) }} – {{ formatDateRo(data.date_range.end_date) }}
             </span>
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex bg-white border border-border rounded-xl p-1 shadow-sm">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0">
+          <div class="inline-flex bg-white border border-border rounded-xl p-1 shadow-sm flex-shrink-0">
             <button
               v-for="opt in periodOptions"
               :key="opt.value"
               type="button"
               @click="loadStats(opt.value)"
-              class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors"
+              class="px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap"
               :class="
                 selectedPeriod === opt.value
                   ? 'bg-primary text-white shadow-sm'
@@ -157,10 +157,10 @@ const formatDateRo = (isoDate?: string): string => {
             type="button"
             @click="loadStats(selectedPeriod)"
             :disabled="loading"
-            class="px-3 py-2 rounded-xl bg-white border border-border text-xs font-semibold text-gray-700 hover:bg-gray-50 shadow-sm disabled:opacity-50"
+            class="px-3 py-2 rounded-xl bg-white border border-border text-xs font-semibold text-gray-700 hover:bg-gray-50 shadow-sm disabled:opacity-50 flex-shrink-0"
             title="Reîmprospătează datele"
           >
-            🔄 Reîncarcă
+            🔄 <span class="hidden sm:inline">Reîncarcă</span>
           </button>
         </div>
       </div>
@@ -181,20 +181,20 @@ const formatDateRo = (isoDate?: string): string => {
       </div>
 
       <!-- 4 Main KPI Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
         <!-- 1. Unique Visitors -->
-        <div class="bg-white p-6 rounded-2xl border border-border shadow-sm flex items-center justify-between">
-          <div>
-            <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1">
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-border shadow-sm flex items-start sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[11px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1 truncate">
               Vizitatori Unici
             </span>
-            <div class="flex items-baseline gap-2">
-              <span class="text-2xl font-bold text-gray-900">
+            <div class="flex items-baseline gap-1.5 flex-wrap">
+              <span class="text-xl sm:text-2xl font-bold text-gray-900">
                 {{ summary.unique_visitors.toLocaleString('ro-RO') }}
               </span>
               <span
                 v-if="visitorsTrend.positive !== null"
-                class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold"
+                class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] font-bold"
                 :class="
                   visitorsTrend.positive
                     ? 'bg-emerald-100 text-emerald-800'
@@ -205,28 +205,28 @@ const formatDateRo = (isoDate?: string): string => {
                 {{ visitorsTrend.text }}
               </span>
             </div>
-            <span class="text-[11px] text-gray-500 font-medium block mt-1">
-              Astăzi: {{ summary.today_visitors }} {{ summary.today_visitors === 1 ? 'vizitator' : 'vizitatori' }}
+            <span class="text-[10px] sm:text-[11px] text-gray-500 font-medium block mt-1 truncate">
+              Azi: {{ summary.today_visitors }} {{ summary.today_visitors === 1 ? 'vizitator' : 'vizitatori' }}
             </span>
           </div>
-          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl sm:text-2xl flex-shrink-0">
             👥
           </div>
         </div>
 
         <!-- 2. Total Pageviews -->
-        <div class="bg-white p-6 rounded-2xl border border-border shadow-sm flex items-center justify-between">
-          <div>
-            <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1">
-              Afișări de Pagină
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-border shadow-sm flex items-start sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[11px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1 truncate">
+              Afișări Pagină
             </span>
-            <div class="flex items-baseline gap-2">
-              <span class="text-2xl font-bold text-gray-900">
+            <div class="flex items-baseline gap-1.5 flex-wrap">
+              <span class="text-xl sm:text-2xl font-bold text-gray-900">
                 {{ summary.total_pageviews.toLocaleString('ro-RO') }}
               </span>
               <span
                 v-if="pageviewsTrend.positive !== null"
-                class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold"
+                class="inline-flex items-center px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] font-bold"
                 :class="
                   pageviewsTrend.positive
                     ? 'bg-emerald-100 text-emerald-800'
@@ -237,58 +237,58 @@ const formatDateRo = (isoDate?: string): string => {
                 {{ pageviewsTrend.text }}
               </span>
             </div>
-            <span class="text-[11px] text-gray-500 font-medium block mt-1">
-              Astăzi: {{ summary.today_pageviews }} {{ summary.today_pageviews === 1 ? 'afișare' : 'afișări' }}
+            <span class="text-[10px] sm:text-[11px] text-gray-500 font-medium block mt-1 truncate">
+              Azi: {{ summary.today_pageviews }} {{ summary.today_pageviews === 1 ? 'afișare' : 'afișări' }}
             </span>
           </div>
-          <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-2xl">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center text-xl sm:text-2xl flex-shrink-0">
             👁️
           </div>
         </div>
 
         <!-- 3. Pages per Visitor -->
-        <div class="bg-white p-6 rounded-2xl border border-border shadow-sm flex items-center justify-between">
-          <div>
-            <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1">
-              Pagini / Vizitator
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-border shadow-sm flex items-start sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[11px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1 truncate">
+              Pagini / Vizită
             </span>
             <div class="flex items-baseline gap-2">
-              <span class="text-2xl font-bold text-gray-900">
+              <span class="text-xl sm:text-2xl font-bold text-gray-900">
                 {{ summary.pages_per_visitor }}
               </span>
             </div>
-            <span class="text-[11px] text-gray-500 font-medium block mt-1">
-              Medie pagini parcurse pe vizită
+            <span class="text-[10px] sm:text-[11px] text-gray-500 font-medium block mt-1 truncate">
+              Medie pagini parcurse
             </span>
           </div>
-          <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl sm:text-2xl flex-shrink-0">
             📖
           </div>
         </div>
 
         <!-- 4. Conversion Rate -->
-        <div class="bg-white p-6 rounded-2xl border border-border shadow-sm flex items-center justify-between">
-          <div>
-            <span class="text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1">
-              Rată de Conversie
+        <div class="bg-white p-4 sm:p-6 rounded-2xl border border-border shadow-sm flex items-start sm:items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[11px] sm:text-xs font-semibold text-gray-500 uppercase tracking-wider block mb-1 truncate">
+              Conversie
             </span>
             <div class="flex items-baseline gap-2">
-              <span class="text-2xl font-bold text-gray-900">
+              <span class="text-xl sm:text-2xl font-bold text-gray-900">
                 {{ summary.conversion_rate }}%
               </span>
             </div>
-            <span class="text-[11px] text-gray-500 font-medium block mt-1">
-              {{ summary.orders_count === 1 ? '1 comandă plasată' : `${summary.orders_count} comenzi plasate` }} în perioadă
+            <span class="text-[10px] sm:text-[11px] text-gray-500 font-medium block mt-1 truncate">
+              {{ summary.orders_count === 1 ? '1 comandă' : `${summary.orders_count} comenzi` }}
             </span>
           </div>
-          <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-2xl">
+          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center text-xl sm:text-2xl flex-shrink-0">
             🛒
           </div>
         </div>
       </div>
 
       <!-- Daily Traffic Chart -->
-      <div class="bg-white rounded-2xl border border-border shadow-sm p-6">
+      <div class="bg-white rounded-2xl border border-border shadow-sm p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
           <div>
             <h2 class="font-serif font-bold text-lg text-gray-900">
@@ -377,46 +377,75 @@ const formatDateRo = (isoDate?: string): string => {
             Nu există încă afișări de pagină înregistrate în această perioadă.
           </div>
 
-          <div v-else class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-border bg-gray-50/60 text-[11px] font-semibold text-gray-500 uppercase">
-                  <th class="py-3 px-6">Pagină / Produs</th>
-                  <th class="py-3 px-4 text-right">Vizitatori Unici</th>
-                  <th class="py-3 px-6 text-right">Afișări</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-border text-sm">
-                <tr
-                  v-for="page in data.top_pages"
-                  :key="page.page_path"
-                  class="hover:bg-gray-50/80 transition-colors"
-                >
-                  <td class="py-3.5 px-6">
-                    <div class="font-semibold text-gray-900 truncate max-w-md">
-                      {{ page.page_title }}
-                    </div>
-                    <div class="text-xs text-gray-400 font-mono truncate max-w-md">
-                      {{ page.page_path }}
-                    </div>
-                  </td>
-                  <td class="py-3.5 px-4 text-right font-medium text-gray-700">
-                    {{ page.unique_visitors.toLocaleString('ro-RO') }}
-                  </td>
-                  <td class="py-3.5 px-6 text-right">
-                    <div class="inline-flex items-center gap-2">
-                      <span class="font-bold text-gray-900">
-                        {{ page.pageviews.toLocaleString('ro-RO') }}
-                      </span>
-                      <span class="text-[11px] text-gray-400 w-10 text-right">
-                        ({{ page.share_percent }}%)
-                      </span>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <template v-else>
+            <!-- Mobile List -->
+            <div class="md:hidden divide-y divide-border">
+              <div
+                v-for="page in data.top_pages"
+                :key="page.page_path"
+                class="p-4 flex items-center justify-between gap-3"
+              >
+                <div class="min-w-0 flex-1">
+                  <div class="font-semibold text-xs sm:text-sm text-gray-900 truncate">
+                    {{ page.page_title }}
+                  </div>
+                  <div class="text-[11px] text-gray-400 font-mono truncate">
+                    {{ page.page_path }}
+                  </div>
+                </div>
+                <div class="text-right flex-shrink-0">
+                  <div class="text-xs font-bold text-gray-900">
+                    {{ page.pageviews.toLocaleString('ro-RO') }} afișări
+                  </div>
+                  <div class="text-[11px] text-gray-500">
+                    {{ page.unique_visitors.toLocaleString('ro-RO') }} unici ({{ page.share_percent }}%)
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Desktop Table -->
+            <div class="hidden md:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-border bg-gray-50/60 text-[11px] font-semibold text-gray-500 uppercase">
+                    <th class="py-3 px-6">Pagină / Produs</th>
+                    <th class="py-3 px-4 text-right">Vizitatori Unici</th>
+                    <th class="py-3 px-6 text-right">Afișări</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-border text-sm">
+                  <tr
+                    v-for="page in data.top_pages"
+                    :key="page.page_path"
+                    class="hover:bg-gray-50/80 transition-colors"
+                  >
+                    <td class="py-3.5 px-6">
+                      <div class="font-semibold text-gray-900 truncate max-w-md">
+                        {{ page.page_title }}
+                      </div>
+                      <div class="text-xs text-gray-400 font-mono truncate max-w-md">
+                        {{ page.page_path }}
+                      </div>
+                    </td>
+                    <td class="py-3.5 px-4 text-right font-medium text-gray-700">
+                      {{ page.unique_visitors.toLocaleString('ro-RO') }}
+                    </td>
+                    <td class="py-3.5 px-6 text-right">
+                      <div class="inline-flex items-center gap-2">
+                        <span class="font-bold text-gray-900">
+                          {{ page.pageviews.toLocaleString('ro-RO') }}
+                        </span>
+                        <span class="text-[11px] text-gray-400 w-10 text-right">
+                          ({{ page.share_percent }}%)
+                        </span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </template>
         </div>
 
         <!-- Right Column: Locations, Traffic Sources & Devices -->

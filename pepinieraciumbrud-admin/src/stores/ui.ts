@@ -9,12 +9,25 @@ export interface ToastNotification {
 export const useUiStore = defineStore('ui', {
   state: () => ({
     sidebarCollapsed: false,
+    mobileSidebarOpen: false,
     notifications: [] as ToastNotification[]
   }),
 
   actions: {
     toggleSidebar() {
-      this.sidebarCollapsed = !this.sidebarCollapsed
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        this.mobileSidebarOpen = !this.mobileSidebarOpen
+      } else {
+        this.sidebarCollapsed = !this.sidebarCollapsed
+      }
+    },
+
+    openMobileSidebar() {
+      this.mobileSidebarOpen = true
+    },
+
+    closeMobileSidebar() {
+      this.mobileSidebarOpen = false
     },
 
     addNotification(type: 'success' | 'error' | 'warning' | 'info', message: string) {
